@@ -25,12 +25,29 @@ Use made-up stories only during the hackathon. Never commit `.env` files, API ke
 
 Needs Python 3.11, Node 20.9 or newer, and FFmpeg.
 
+**Windows, in PowerShell**
+
+```powershell
+winget install Python.Python.3.11
+winget install OpenJS.NodeJS.LTS
+winget install Gyan.FFmpeg
+# Close this window and open a new one, so the three are found. Then, in the shelaw folder:
+py -3.11 run.py setup        # virtualenv and web packages, no model downloads
+py -3.11 run.py dev-voice    # window 1, port 8001
+py -3.11 run.py dev-rag      # window 2, port 8002
+py -3.11 run.py dev-web      # window 3, port 3000
+```
+
+**macOS and Linux**
+
 ```bash
-make setup        # virtualenv and web packages, no model downloads
+make setup
 make dev-voice    # terminal 1, port 8001
 make dev-rag      # terminal 2, port 8002
 make dev-web      # terminal 3, port 3000
 ```
+
+Every `make` target below has the same name in `run.py`, so `make test` is `py -3.11 run.py test` on Windows. `py -3.11 run.py --help` lists them.
 
 | Page | What it shows |
 |---|---|
@@ -38,20 +55,27 @@ make dev-web      # terminal 3, port 3000
 | `/rights`, `/rights/test` | Member 2: rights plan with citations, refusals |
 | `/emergency`, `/safety`, `/offline`, `/safety/test` | Member 5: help, lock, disguise, wipe, offline |
 
-Offline support is on only in the production build: `cd web && npm run build && npm start`. The microphone, service worker and install need HTTPS or `localhost`, so use an HTTPS deployment to try it on a phone.
+Offline support is on only in the production build: `make web-build`. The microphone, service worker and install need HTTPS or `localhost`, so use an HTTPS deployment to try it on a phone.
 
 ## Test it
 
 ```bash
 make test         # all service, scenario and screen tests, types and lint. No keys needed
 make eval         # the 20-question legal set
-make e2e          # real browser. First time: cd web && npx playwright install chromium
+make e2e          # real browser. First time with make: cd web && npx playwright install chromium
 make live-check   # every live model that has a key, result in live-check-results.json
 ```
 
 ## Keys
 
-All optional. Without them the app uses typed text, main-point translation and checked legal notes. Copy each `.env.example` and fill in your own copy.
+All optional. Without them the app uses typed text, main-point translation and checked legal notes. Copy each example file and fill in your own copy, which git ignores.
+
+```powershell
+Copy-Item services\rag\.env.example services\rag\.env
+Copy-Item services\voice\.env.example services\voice\.env
+notepad services\rag\.env
+notepad services\voice\.env
+```
 
 | Variable | File | Turns on |
 |---|---|---|
@@ -60,6 +84,16 @@ All optional. Without them the app uses typed text, main-point translation and c
 | `BHASHINI_INFERENCE_API_KEY`, `BHASHINI_SERVICE_IDS` | `services/voice/.env` | Bhashini speech, translation and voices |
 
 Whisper needs `make setup-live` but no key.
+
+**Live checks on Windows**
+
+```powershell
+py -3.11 run.py setup-live
+py -3.11 run.py live-check
+py -3.11 run.py live-check --audio C:\path\to\story.m4a --language hi    # Whisper on a made-up recording
+```
+
+The first run downloads the models. If Python stops with `OMP: Error #15`, set `$env:KMP_DUPLICATE_LIB_OK = "TRUE"` in that window and try again. It is a workaround for two libraries bringing the same math runtime.
 
 ## Contracts
 

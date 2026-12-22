@@ -22,4 +22,6 @@ blocks = "\n\n".join(
 )
 marker = "<!-- schemas: generated -->"
 text = path.read_text(encoding="utf-8").split(marker)[0]
-path.write_text(re.sub(r"\n+$", "\n\n", text) + marker + "\n\n" + blocks + "\n", encoding="utf-8")
+path.write_text(
+    re.sub(r"\n+$", "\n\n", text) + marker + "\n\n" + blocks + "\n", encoding="utf-8", newline="\n"
+)

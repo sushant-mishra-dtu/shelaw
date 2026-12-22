@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CORPUS_DIR = ROOT / "corpus"
 CACHED_DIR = ROOT / "cached"
 
-load_dotenv(ROOT / ".env")
+load_dotenv(ROOT / ".env", encoding="utf-8-sig")  # Windows editors may add a byte-order mark
 
 
 @dataclass(frozen=True)

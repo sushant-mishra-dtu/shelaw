@@ -430,7 +430,9 @@ describe("36 erase everything", () => {
 
 describe("37 nothing is logged", () => {
   it("has no console output, analytics or writes to storage outside the known places", () => {
-    const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.includes(".test."));
+    const files = readdirSync("src", { recursive: true, encoding: "utf8" })
+      .map((f) => f.replaceAll("\\", "/"))
+      .filter((f) => /\.tsx?$/.test(f) && !f.includes(".test."));
     expect(files.length).toBeGreaterThan(30);
     for (const f of files) {
       const code = readFileSync(`src/${f}`, "utf8");

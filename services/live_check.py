@@ -1,4 +1,4 @@
-"""Tries every live model that has a key and writes live-check-results.json. Run: make live-check
+"""Tries every live model that has a key and writes live-check-results.json. Run: make live-check, or on Windows: py -3.11 run.py live-check
 
 It sends made-up stories only. It prints and saves results, never a key. Paste the file's contents back to share the outcome.
 """
@@ -8,10 +8,10 @@ from __future__ import annotations
 import argparse
 import base64
 import json
-import subprocess
 import sys
 import time
 from collections.abc import Callable
+from io import TextIOWrapper
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +25,9 @@ from shelaw_voice.schemas import TranslateRequest
 from shelaw_voice.translate import Translator
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "services" / "rag" / "eval"))
+from run_eval import run as run_questions  # noqa: E402
+
 OUT = REPO / "live-check-results.json"
 STORIES = {
     "hi": "मेरे पति मुझे रोज़ मारते हैं और दहेज मांगते हैं।",
@@ -46,13 +49,16 @@ def check(name: str, ready: bool, need: str, work: Callable[[], tuple[bool, Any]
             ok, detail = work()
             row |= {"result": "pass" if ok else "fail", "detail": detail}
         except Exception as exc:  # one provider failing must not stop the others
-            row |= {"result": "fail", "detail": type(exc).__name__}
+            row |= {"result": "fail", "detail": type(exc).__name__, "check_first": need}
     row["seconds"] = round(time.monotonic() - started, 1)
     results.append(row)
     print(f"{row['result']:8}{name} ({row['seconds']} s)", flush=True)
 
 
 def main() -> None:
+    # Provider errors and file names may hold Hindi, which an older Windows console cannot print.
+    if isinstance(sys.stdout, TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--audio", help="A short recording with a made-up story, to try Whisper on real speech"
@@ -91,15 +97,9 @@ def main() -> None:
         return True, near
 
     def evaluation() -> tuple[bool, Any]:
-        run = subprocess.run(
-            [sys.executable, "eval/run_eval.py"],
-            cwd=REPO / "services/rag",
-            capture_output=True,
-            text=True,
-            timeout=900,
-            check=False,
-        )
-        return run.returncode == 0, run.stdout[-3000:]
+        # Same process and engine: the search index folder can be open in only one process at a time.
+        report = run_questions(engine, REPO / "services" / "rag" / "eval" / "questions.jsonl")
+        return bool(report["passed"]), report
 
     def translate(language: str) -> Callable[[], tuple[bool, Any]]:
         def work() -> tuple[bool, Any]:
@@ -125,7 +125,7 @@ def main() -> None:
         check(
             f"Translate {code}",
             can_translate,
-            "make setup-live and HF_TOKEN, or a Bhashini key",
+            "the setup-live target and HF_TOKEN, or a Bhashini key",
             translate(code),
         )
     can_hear = transcriber.whisper_installed or bhashini.ready
@@ -134,10 +134,10 @@ def main() -> None:
     check(
         "Speech, your recording",
         can_hear and bool(recording),
-        "make setup-live, then: python services/live_check.py --audio file.ogg --language hi",
+        "the setup-live target, then live-check with --audio file.ogg --language hi",
         lambda: speech(recording, args.language),
     )
-    OUT.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"\nSaved to {OUT.name}")
 
 

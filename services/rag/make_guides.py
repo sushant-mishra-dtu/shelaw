@@ -41,4 +41,4 @@ def build() -> dict[str, str]:
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for name, text in build().items():
-        (OUT / name).write_text(text, encoding="utf-8")
+        (OUT / name).write_text(text, encoding="utf-8", newline="\n")

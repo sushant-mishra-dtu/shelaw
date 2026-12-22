@@ -8,6 +8,7 @@ import threading
 from importlib.util import find_spec
 from typing import Any, ClassVar
 
+from . import indic_processor
 from .bhashini import Bhashini, BhashiniError
 from .config import Settings
 from .languages import LANGUAGES, detect_language
@@ -42,9 +43,8 @@ class IndicTrans2:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self._loaded: dict[str, tuple[Any, Any]] = {}
-        self._processor: Any = None
         self._failed = not settings.mt_local or any(
-            find_spec(m) is None for m in ("torch", "transformers", "IndicTransToolkit")
+            find_spec(m) is None for m in ("torch", "transformers", "indicnlp", "sacremoses", "regex")
         )
         self._lock = threading.Lock()
 
@@ -54,14 +54,12 @@ class IndicTrans2:
 
     def _load(self, direction: str) -> tuple[Any, Any]:
         if direction not in self._loaded:
-            from IndicTransToolkit.processor import IndicProcessor
             from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
             name = self.MODELS[direction]
             token = self.settings.hf_token or None
             tokenizer = AutoTokenizer.from_pretrained(name, trust_remote_code=True, token=token)
             model = AutoModelForSeq2SeqLM.from_pretrained(name, trust_remote_code=True, token=token).eval()
-            self._processor = self._processor or IndicProcessor(inference=True)
             self._loaded[direction] = (tokenizer, model)
         return self._loaded[direction]
 
@@ -75,16 +73,18 @@ class IndicTrans2:
                 import torch
 
                 tokenizer, model = self._load("indic-en" if target == "en" else "en-indic")
-                batch = self._processor.preprocess_batch(lines, src_lang=src, tgt_lang=tgt)
+                batch, held = indic_processor.before(lines, src, tgt)
                 inputs = tokenizer(
                     batch, truncation=True, padding="longest", max_length=256, return_tensors="pt"
                 )
                 with torch.no_grad():
-                    ids = model.generate(**inputs, max_length=256, num_beams=4, use_cache=True)
+                    # The models' own code reads the cache in an older form than new transformers releases pass it.
+                    # Sentences are short, so going without the cache is a small cost for a result that does not depend on it.
+                    ids = model.generate(**inputs, max_length=256, num_beams=4, use_cache=False)
                 decoded = tokenizer.batch_decode(
                     ids, skip_special_tokens=True, clean_up_tokenization_spaces=True
                 )
-                return [s.strip() for s in self._processor.postprocess_batch(decoded, lang=tgt)]
+                return [s.strip() for s in indic_processor.after(decoded, held, tgt)]
             except Exception:
                 self._failed = not self._loaded  # a model that never loaded is not tried again
                 raise

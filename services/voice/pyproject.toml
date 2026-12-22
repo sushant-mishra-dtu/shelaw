@@ -19,14 +19,17 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.11"]
-# Heavy. Needed for local Whisper and IndicTrans2.
-live = [
-  "faster-whisper>=1.1",
+# Larger downloads. `live` is both. Every package here has a ready-made build for Windows, macOS and Linux.
+speech = ["faster-whisper>=1.1"]
+translate = [
   "torch>=2.4",
-  "transformers>=4.51",
-  "IndicTransToolkit>=1.0.3",
+  "transformers>=4.51,<5", # the models' own code was written for version 4
   "sentencepiece>=0.2",
+  "sacremoses>=0.1",
+  "indic-nlp-library-itt>=0.1.1",
+  "regex>=2024.4",
 ]
+live = ["shelaw-voice[speech,translate]"]
 
 [tool.setuptools]
 packages = ["shelaw_voice"]

@@ -1,8 +1,8 @@
-# Test runner for the Member 1, 2 and 5 slices. Member 6 can extend it.
+# Test runner for the Member 1, 2 and 5 slices. Member 6 can extend it. On Windows use run.py, which has the same targets.
 VENV ?= .venv
 PY := $(VENV)/bin/python
 
-.PHONY: setup setup-live test test-py test-scenarios test-web e2e eval live-check dev-voice dev-rag dev-web
+.PHONY: setup setup-live test test-py test-scenarios test-web e2e eval live-check dev-voice dev-rag dev-web web-build
 
 setup: ## Python 3.11 virtualenv plus web packages (no model downloads)
 	python3.11 -m venv $(VENV)
@@ -41,3 +41,6 @@ dev-rag:
 
 dev-web:
 	cd web && npm run dev
+
+web-build: ## Production web app, with offline support
+	cd web && npm run build && npm start

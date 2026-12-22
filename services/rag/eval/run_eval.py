@@ -94,5 +94,5 @@ if __name__ == "__main__":
     ap.add_argument("--set", choices=["questions", "tuning", "holdout"], default="questions")
     args = ap.parse_args()
     result = run(Engine(), HERE / f"{args.set}.jsonl")
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps(result, indent=2))
     sys.exit(0 if result["passed"] else 1)

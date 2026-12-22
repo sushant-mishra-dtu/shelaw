@@ -146,7 +146,7 @@ def main() -> None:
     for path in raw_files():
         out = CORPUS_DIR / f"{path.stem}.json"
         sections = parse_raw(path)
-        out.write_text(to_json(sections), encoding="utf-8")
+        out.write_text(to_json(sections), encoding="utf-8", newline="\n")
         print(f"{out.name}: {len(sections)} sections")
 
 

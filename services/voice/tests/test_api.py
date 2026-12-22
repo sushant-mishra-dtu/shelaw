@@ -1,6 +1,7 @@
 import io
 import logging
 import subprocess
+import tempfile
 import wave
 from pathlib import Path
 from types import SimpleNamespace
@@ -112,7 +113,7 @@ def test_asr_endpoint_ignores_the_file_name(recording, caplog) -> None:  # type:
 
 def test_no_recording_is_left_behind(recording) -> None:  # type: ignore[no-untyped-def]
     normalise(recording())
-    left = [p for root in ("/dev/shm", "/tmp") for p in Path(root).glob("shelaw-*")]
+    left = [p for root in ("/dev/shm", tempfile.gettempdir()) for p in Path(root).glob("shelaw-*")]
     assert left == []
 
 

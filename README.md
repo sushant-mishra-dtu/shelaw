@@ -13,10 +13,61 @@ A mobile-first, multilingual, voice-first legal rights PWA for women in India. B
 | `content/member3/` | Member 2 writes, Member 3 uses | Zero-FIR guide, DIR form content, evidence checklist |
 | `web/src/features/voice/` | Member 1 | Recorder, language picker, on-device clean-up |
 | `web/src/features/rights/` | Member 2 | Legal Rights Plan screen |
-| `web/src/features/safety/` | Member 5 | Emergency, stealth, lock, encryption, panic-clear, PWA |
+| `web/src/features/safety/`, `web/public/` | Member 5 | Emergency, stealth, lock, encryption, panic-clear, PWA |
 
 Slices never import or call each other. Member 6's `/triage` is the only place that joins them.
 
 ## Data rules
 
 Use made-up stories only during the hackathon. Never commit `.env` files, API keys, recordings or real case details.
+
+## Run it
+
+Needs Python 3.11, Node 20.9 or newer, and FFmpeg.
+
+```bash
+make setup        # virtualenv and web packages, no model downloads
+make dev-voice    # terminal 1, port 8001
+make dev-rag      # terminal 2, port 8002
+make dev-web      # terminal 3, port 3000
+```
+
+| Page | What it shows |
+|---|---|
+| `/voice`, `/voice/test` | Member 1: speak or type, translation, analysis, read-aloud |
+| `/rights`, `/rights/test` | Member 2: rights plan with citations, refusals |
+| `/emergency`, `/safety`, `/offline`, `/safety/test` | Member 5: help, lock, disguise, wipe, offline |
+
+Offline support is on only in the production build: `cd web && npm run build && npm start`. The microphone, service worker and install need HTTPS or `localhost`, so use an HTTPS deployment to try it on a phone.
+
+## Test it
+
+```bash
+make test         # all service, scenario and screen tests, types and lint. No keys needed
+make eval         # the 20-question legal set
+make e2e          # real browser. First time: cd web && npx playwright install chromium
+make live-check   # every live model that has a key, result in live-check-results.json
+```
+
+## Keys
+
+All optional. Without them the app uses typed text, main-point translation and checked legal notes. Copy each `.env.example` and fill in your own copy.
+
+| Variable | File | Turns on |
+|---|---|---|
+| `NVIDIA_API_KEY` | `services/rag/.env` | Nemotron answers and meaning-based search |
+| `HF_TOKEN` | `services/voice/.env` | IndicTrans2 translation. Run `make setup-live` and accept the model terms on Hugging Face first |
+| `BHASHINI_INFERENCE_API_KEY`, `BHASHINI_SERVICE_IDS` | `services/voice/.env` | Bhashini speech, translation and voices |
+
+Whisper needs `make setup-live` but no key.
+
+## Contracts
+
+- `/triage` (Member 6): [services/voice/CONTRACT.md](services/voice/CONTRACT.md), [services/rag/CONTRACT.md](services/rag/CONTRACT.md), and `tests/test_scenarios.py`, which joins the calls the way `/triage` will
+- App shell (Member 6) and encryption helper (Member 3): [web/src/features/safety/CONTRACT.md](web/src/features/safety/CONTRACT.md)
+- Guides and form content (Member 3): [content/member3/README.md](content/member3/README.md)
+- Privacy: [docs/ZERO_LOG_CHECKLIST.md](docs/ZERO_LOG_CHECKLIST.md)
+
+## Before real use
+
+A lawyer should read the plain-language legal text. Native speakers should read the Hindi, Marathi and Tamil. The Delhi One Stop Centre list is from 2022, so confirm each address.

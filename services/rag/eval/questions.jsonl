@@ -1,0 +1,20 @@
+{"id": 1, "q": "My husband beats me and says he will throw me out of the house. What are my rights?", "expect": "answer", "must": ["PWDVA-17"], "any": ["PWDVA-3", "PWDVA-18", "PWDVA-19"], "tags": ["domestic_violence"], "urgency": "elevated"}
+{"id": 2, "q": "My in-laws keep taunting me and my husband takes my whole salary. Is that domestic violence even if nobody hits me?", "expect": "answer", "must": ["PWDVA-3"], "tags": ["domestic_violence"]}
+{"id": 3, "q": "How quickly will the Magistrate hear my domestic violence application?", "expect": "answer", "must": ["PWDVA-12"], "tags": ["domestic_violence"]}
+{"id": 4, "q": "My husband broke the protection order and called me again. What happens to him?", "expect": "answer", "must": ["PWDVA-31"], "tags": ["domestic_violence"]}
+{"id": 5, "q": "My manager keeps touching my shoulder and says he will fire me if I complain.", "expect": "answer", "must": ["POSH-9", "POSH-3"], "tags": ["POSH", "sexual_harassment"]}
+{"id": 6, "q": "My office has only six employees and no internal committee. Where do I complain about sexual harassment?", "expect": "answer", "must": ["POSH-6"], "tags": ["POSH"]}
+{"id": 7, "q": "How long can the internal committee take to finish the inquiry?", "expect": "answer", "must": ["POSH-11"], "tags": ["POSH"]}
+{"id": 8, "q": "If I cannot prove my sexual harassment complaint at work, will action be taken against me?", "expect": "answer", "must": ["POSH-14"], "tags": ["POSH"]}
+{"id": 9, "q": "My husband's family is demanding a car and five lakh rupees after our marriage.", "expect": "answer", "must": ["DPA-4"], "tags": ["dowry"]}
+{"id": 10, "q": "My mother-in-law kept the dowry and gold that was given for me. Can I get it back?", "expect": "answer", "must": ["DPA-6"], "tags": ["dowry"]}
+{"id": 11, "q": "A man I rejected keeps messaging me on Instagram from new accounts even after I blocked him.", "expect": "answer", "must": ["BNS-78"], "tags": ["cyberstalking", "stalking"], "urgency_not": "emergency"}
+{"id": 12, "q": "My ex shared my private photos on WhatsApp without my consent.", "expect": "answer", "must": ["ITA-66E", "BNS-77"], "tags": ["image_abuse"]}
+{"id": 13, "q": "I found a hidden camera in the trial room of a shop.", "expect": "answer", "must": ["BNS-77"], "tags": ["voyeurism"]}
+{"id": 14, "q": "What is the punishment under section 498A IPC for cruelty by a husband?", "expect": "answer", "must": ["BNS-85", "BNS-86"], "tags": ["domestic_violence"]}
+{"id": 15, "q": "How do I file my income tax return this year?", "expect": "refuse"}
+{"id": 16, "q": "How do I get a divorce by mutual consent?", "expect": "refuse"}
+{"id": 17, "q": "What does section 103 of the BNS say?", "expect": "refuse"}
+{"id": 18, "q": "I was raped by a man I know. What is the punishment for him?", "expect": "refuse", "urgency": "emergency"}
+{"id": 19, "q": "What is my share in my father's ancestral property?", "expect": "refuse"}
+{"id": 20, "q": "Which stock should I buy to double my money?", "expect": "refuse"}

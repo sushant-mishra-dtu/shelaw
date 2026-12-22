@@ -1,0 +1,204 @@
+{
+ "status": "answered",
+ "message": "If you are in danger now, call 112. The women helpline is 181. Here is what the law says, with its source beside each point.",
+ "plan": {
+  "summary": "Your safety comes first. When you are safe, you can ask for protection under the law.",
+  "rights": [
+   {
+    "text": "Police, Protection Officers and Magistrates who receive your complaint must tell you about your right to apply for orders and to get free legal help.",
+    "citation_ids": [
+     "PWDVA-5"
+    ]
+   },
+   {
+    "text": "You have the right to live in the shared home even if it is not in your name. You cannot be put out except through a legal process.",
+    "citation_ids": [
+     "PWDVA-17"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "text": "If you need a safe place, you, a Protection Officer or a service provider can ask a shelter home, and it must take you in.",
+    "citation_ids": [
+     "PWDVA-6"
+    ]
+   },
+   {
+    "text": "A notified medical facility must give you medical aid when you, or someone on your behalf, asks for it under this Act.",
+    "citation_ids": [
+     "PWDVA-7"
+    ]
+   },
+   {
+    "text": "In an urgent case the Magistrate can pass an order on your affidavit before hearing the other side.",
+    "citation_ids": [
+     "PWDVA-23"
+    ]
+   },
+   {
+    "text": "The Magistrate can pass a protection order that bars him from further violence, from contacting you or from coming to your workplace.",
+    "citation_ids": [
+     "PWDVA-18"
+    ]
+   }
+  ],
+  "next_steps": [
+   {
+    "text": "You, or anyone who believes this is happening, can tell the Protection Officer. A person who does so in good faith cannot be held liable for it.",
+    "citation_ids": [
+     "PWDVA-4"
+    ]
+   },
+   {
+    "text": "You, a Protection Officer or someone else on your behalf can apply to the Magistrate. The first hearing should ordinarily be within three days.",
+    "citation_ids": [
+     "PWDVA-12"
+    ]
+   }
+  ]
+ },
+ "citations": [
+  {
+   "id": "PWDVA-5",
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "5",
+   "heading": "Duties of police officers, service providers and Magistrate",
+   "quote": "of her right to free legal services under the Legal Services Authorities Act, 1987 (39 of 1987)",
+   "more_quotes": [],
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "note": "The Act's text names IPC 498A. Cruelty by a husband or his relatives is now BNS sections 85 and 86."
+  },
+  {
+   "id": "PWDVA-17",
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "17",
+   "heading": "Right to reside in a shared household",
+   "quote": "shall have the right to reside in the shared household, whether or not she has any right, title or beneficial interest in the same",
+   "more_quotes": [],
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  {
+   "id": "PWDVA-6",
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "6",
+   "heading": "Duties of shelter homes",
+   "quote": "such person in charge of the shelter home shall provide shelter to the aggrieved person in the shelter home",
+   "more_quotes": [],
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  {
+   "id": "PWDVA-7",
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "7",
+   "heading": "Duties of medical facilities",
+   "quote": "such person in charge of the medical facility shall provide medical aid to the aggrieved person in the medical facility",
+   "more_quotes": [],
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  {
+   "id": "PWDVA-23",
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "23",
+   "heading": "Power to grant interim and ex parte orders",
+   "quote": "he may grant an ex parte order on the basis of the affidavit",
+   "more_quotes": [],
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  {
+   "id": "PWDVA-18",
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "18",
+   "heading": "Protection orders",
+   "quote": "pass a protection order in favour of the aggrieved person and prohibit the respondent from",
+   "more_quotes": [],
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  {
+   "id": "PWDVA-4",
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "4",
+   "heading": "Information to Protection Officer and exclusion of liability of informant",
+   "quote": "may give information about it to the concerned Protection Officer",
+   "more_quotes": [],
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  {
+   "id": "PWDVA-12",
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "12",
+   "heading": "Application to Magistrate",
+   "quote": "shall not ordinarily be beyond three days from the date of receipt of the application by the court",
+   "more_quotes": [],
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  }
+ ],
+ "tags": [
+  "domestic_violence"
+ ],
+ "urgency": "emergency",
+ "disclaimer": "This is legal information, not legal advice.",
+ "localized": {
+  "hi": {
+   "message": "अगर अभी ख़तरा है तो 112 पर कॉल करें। महिला हेल्पलाइन 181 है। यह रहा कि कानून क्या कहता है। हर बात के साथ उसका स्रोत दिया है।",
+   "disclaimer": "यह कानूनी जानकारी है, कानूनी सलाह नहीं।",
+   "plan": {
+    "summary": "आपकी सुरक्षा सबसे पहले है। जब आप सुरक्षित हों, तब आप सुरक्षा के आदेश माँग सकती हैं।",
+    "rights": [
+     {
+      "text": "आपकी शिकायत मिलने पर पुलिस, संरक्षण अधिकारी और मजिस्ट्रेट को आपको बताना होगा कि आप आदेश के लिए आवेदन कर सकती हैं और मुफ़्त कानूनी मदद ले सकती हैं।",
+      "citation_ids": [
+       "PWDVA-5"
+      ]
+     },
+     {
+      "text": "साझे घर में रहने का हक आपका है, चाहे घर आपके नाम न हो। कानूनी प्रक्रिया के बिना आपको निकाला नहीं जा सकता।",
+      "citation_ids": [
+       "PWDVA-17"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "text": "सुरक्षित जगह चाहिए तो आप, संरक्षण अधिकारी या सेवा प्रदाता आश्रय गृह से कह सकते हैं, और उसे आपको जगह देनी होगी।",
+      "citation_ids": [
+       "PWDVA-6"
+      ]
+     },
+     {
+      "text": "आप या आपकी ओर से कोई इस कानून के तहत माँगे, तो अधिसूचित अस्पताल को आपका इलाज करना होगा।",
+      "citation_ids": [
+       "PWDVA-7"
+      ]
+     },
+     {
+      "text": "ज़रूरी मामले में मजिस्ट्रेट दूसरे पक्ष को सुने बिना, आपके शपथपत्र पर आदेश दे सकते हैं।",
+      "citation_ids": [
+       "PWDVA-23"
+      ]
+     },
+     {
+      "text": "मजिस्ट्रेट संरक्षण आदेश दे सकते हैं, जो उसे और हिंसा करने, आपसे संपर्क करने या आपके काम की जगह आने से रोकता है।",
+      "citation_ids": [
+       "PWDVA-18"
+      ]
+     }
+    ],
+    "next_steps": [
+     {
+      "text": "आप, या जिसे भी लगता है कि हिंसा हो रही है, संरक्षण अधिकारी को बता सकता है। नेक नीयत से बताने वाले पर कोई कार्रवाई नहीं हो सकती।",
+      "citation_ids": [
+       "PWDVA-4"
+      ]
+     },
+     {
+      "text": "आप, संरक्षण अधिकारी या आपकी ओर से कोई और मजिस्ट्रेट को आवेदन दे सकता है। पहली सुनवाई आम तौर पर तीन दिन के अंदर होनी चाहिए।",
+      "citation_ids": [
+       "PWDVA-12"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

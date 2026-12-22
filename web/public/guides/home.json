@@ -1,0 +1,243 @@
+{
+ "id": "home",
+ "title": {
+  "en": "Violence at home and dowry",
+  "hi": "घर में हिंसा और दहेज"
+ },
+ "disclaimer": {
+  "en": "This is legal information, not legal advice.",
+  "hi": "यह कानूनी जानकारी है, कानूनी सलाह नहीं।"
+ },
+ "plans": {
+  "en": {
+   "summary": "What you describe can be domestic violence under the law. You can ask for protection, and the choice of what to do is yours. Demanding dowry is a crime, before or after the wedding.",
+   "rights": [
+    {
+     "text": "The law counts physical, sexual, verbal, emotional and money-related abuse as domestic violence, not only beating.",
+     "citation_ids": [
+      "PWDVA-3"
+     ]
+    },
+    {
+     "text": "Harassing you to force you or your family to meet a dowry demand is also domestic violence.",
+     "citation_ids": [
+      "PWDVA-3"
+     ]
+    },
+    {
+     "text": "You have the right to live in the shared home even if it is not in your name. You cannot be put out except through a legal process.",
+     "citation_ids": [
+      "PWDVA-17"
+     ]
+    },
+    {
+     "text": "Police, Protection Officers and Magistrates who receive your complaint must tell you about your right to apply for orders and to get free legal help.",
+     "citation_ids": [
+      "PWDVA-5"
+     ]
+    },
+    {
+     "text": "Cruelty by a husband or his relatives is a crime with up to three years in prison and a fine.",
+     "citation_ids": [
+      "BNS-85"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "The Magistrate can pass a protection order that bars him from further violence, from contacting you or from coming to your workplace.",
+     "citation_ids": [
+      "PWDVA-18"
+     ]
+    },
+    {
+     "text": "A residence order can stop him from removing you from the home, make him leave it, or make him arrange another place or pay rent. The order to leave cannot be made against a woman.",
+     "citation_ids": [
+      "PWDVA-19"
+     ]
+    },
+    {
+     "text": "You can ask for money for lost earnings, medical costs, damaged property and maintenance for you and your children.",
+     "citation_ids": [
+      "PWDVA-20"
+     ]
+    },
+    {
+     "text": "If you need a safe place, you, a Protection Officer or a service provider can ask a shelter home, and it must take you in.",
+     "citation_ids": [
+      "PWDVA-6"
+     ]
+    }
+   ],
+   "next_steps": [
+    {
+     "text": "You, a Protection Officer or someone else on your behalf can apply to the Magistrate. The first hearing should ordinarily be within three days.",
+     "citation_ids": [
+      "PWDVA-12"
+     ]
+    },
+    {
+     "text": "Ask the Protection Officer to prepare a Domestic Incident Report. They must send it to the Magistrate, help you get legal aid and give you the complaint form free.",
+     "citation_ids": [
+      "PWDVA-9"
+     ]
+    },
+    {
+     "text": "You, or anyone who believes this is happening, can tell the Protection Officer. A person who does so in good faith cannot be held liable for it.",
+     "citation_ids": [
+      "PWDVA-4"
+     ]
+    }
+   ]
+  },
+  "hi": {
+   "summary": "आपने जो बताया है, वह कानून में घरेलू हिंसा हो सकती है। आप सुरक्षा माँग सकती हैं, और क्या करना है यह फ़ैसला आपका है। शादी से पहले हो या बाद में, दहेज माँगना अपराध है।",
+   "rights": [
+    {
+     "text": "कानून में घरेलू हिंसा सिर्फ़ मारपीट नहीं है। शारीरिक, यौन, बोलकर या मन को चोट पहुँचाने वाला और पैसों से जुड़ा अत्याचार भी इसमें आता है।",
+     "citation_ids": [
+      "PWDVA-3"
+     ]
+    },
+    {
+     "text": "आपसे या आपके परिवार से दहेज वसूलने के लिए परेशान करना भी घरेलू हिंसा है।",
+     "citation_ids": [
+      "PWDVA-3"
+     ]
+    },
+    {
+     "text": "साझे घर में रहने का हक आपका है, चाहे घर आपके नाम न हो। कानूनी प्रक्रिया के बिना आपको निकाला नहीं जा सकता।",
+     "citation_ids": [
+      "PWDVA-17"
+     ]
+    },
+    {
+     "text": "आपकी शिकायत मिलने पर पुलिस, संरक्षण अधिकारी और मजिस्ट्रेट को आपको बताना होगा कि आप आदेश के लिए आवेदन कर सकती हैं और मुफ़्त कानूनी मदद ले सकती हैं।",
+     "citation_ids": [
+      "PWDVA-5"
+     ]
+    },
+    {
+     "text": "पति या उसके रिश्तेदारों की क्रूरता अपराध है। इसमें तीन साल तक की जेल और जुर्माना हो सकता है।",
+     "citation_ids": [
+      "BNS-85"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "मजिस्ट्रेट संरक्षण आदेश दे सकते हैं, जो उसे और हिंसा करने, आपसे संपर्क करने या आपके काम की जगह आने से रोकता है।",
+     "citation_ids": [
+      "PWDVA-18"
+     ]
+    },
+    {
+     "text": "निवास आदेश उसे आपको घर से निकालने से रोक सकता है, उसे घर छोड़ने को कह सकता है, या आपके लिए दूसरी जगह या किराए का इंतज़ाम करवा सकता है। घर छोड़ने का आदेश किसी महिला के ख़िलाफ़ नहीं हो सकता।",
+     "citation_ids": [
+      "PWDVA-19"
+     ]
+    },
+    {
+     "text": "आप कमाई के नुकसान, इलाज के ख़र्च, टूटे सामान और अपने व बच्चों के भरण-पोषण के लिए पैसे माँग सकती हैं।",
+     "citation_ids": [
+      "PWDVA-20"
+     ]
+    },
+    {
+     "text": "सुरक्षित जगह चाहिए तो आप, संरक्षण अधिकारी या सेवा प्रदाता आश्रय गृह से कह सकते हैं, और उसे आपको जगह देनी होगी।",
+     "citation_ids": [
+      "PWDVA-6"
+     ]
+    }
+   ],
+   "next_steps": [
+    {
+     "text": "आप, संरक्षण अधिकारी या आपकी ओर से कोई और मजिस्ट्रेट को आवेदन दे सकता है। पहली सुनवाई आम तौर पर तीन दिन के अंदर होनी चाहिए।",
+     "citation_ids": [
+      "PWDVA-12"
+     ]
+    },
+    {
+     "text": "संरक्षण अधिकारी से घरेलू घटना रिपोर्ट बनाने को कहें। उन्हें यह मजिस्ट्रेट को भेजनी होगी, कानूनी मदद दिलानी होगी और शिकायत का फ़ॉर्म मुफ़्त देना होगा।",
+     "citation_ids": [
+      "PWDVA-9"
+     ]
+    },
+    {
+     "text": "आप, या जिसे भी लगता है कि हिंसा हो रही है, संरक्षण अधिकारी को बता सकता है। नेक नीयत से बताने वाले पर कोई कार्रवाई नहीं हो सकती।",
+     "citation_ids": [
+      "PWDVA-4"
+     ]
+    }
+   ]
+  }
+ },
+ "sources": {
+  "PWDVA-3": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "3",
+   "heading": "Definition of domestic violence",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  "PWDVA-17": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "17",
+   "heading": "Right to reside in a shared household",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  "PWDVA-5": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "5",
+   "heading": "Duties of police officers, service providers and Magistrate",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  "BNS-85": {
+   "act": "Bharatiya Nyaya Sanhita, 2023",
+   "section": "85",
+   "heading": "Husband or relative of husband of a woman subjecting her to cruelty",
+   "source_url": "https://indiacode.gov.in/act/4bb3e636-ed67-4731-8fb1-7ebfd83e1584/sections"
+  },
+  "PWDVA-18": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "18",
+   "heading": "Protection orders",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  "PWDVA-19": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "19",
+   "heading": "Residence orders",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  "PWDVA-20": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "20",
+   "heading": "Monetary reliefs",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  "PWDVA-6": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "6",
+   "heading": "Duties of shelter homes",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  "PWDVA-12": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "12",
+   "heading": "Application to Magistrate",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  "PWDVA-9": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "9",
+   "heading": "Duties and functions of Protection Officers",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  },
+  "PWDVA-4": {
+   "act": "Protection of Women from Domestic Violence Act, 2005",
+   "section": "4",
+   "heading": "Information to Protection Officer and exclusion of liability of informant",
+   "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections"
+  }
+ }
+}

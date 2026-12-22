@@ -1,0 +1,1439 @@
+{
+ "version": 1,
+ "about": "Word starts per language. hi-Latn is Roman-script Hindi. A native speaker should review the Marathi and Tamil rows.",
+ "concepts": [
+  {
+   "id": "husband",
+   "kind": "person",
+   "en": "my husband",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "husband",
+     "spouse"
+    ],
+    "hi": [
+     "पति",
+     "शौहर",
+     "घरवाला",
+     "घरवाले ने"
+    ],
+    "mr": [
+     "नवरा",
+     "नवऱ्या",
+     "पती"
+    ],
+    "ta": [
+     "கணவ",
+     "புருஷ"
+    ],
+    "hi-Latn": [
+     "pati",
+     "shauhar",
+     "gharwala"
+    ]
+   }
+  },
+  {
+   "id": "mother_in_law",
+   "kind": "person",
+   "en": "my mother-in-law",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "mother-in-law",
+     "mother in law"
+    ],
+    "hi": [
+     "सास"
+    ],
+    "mr": [
+     "सासू",
+     "सासूबाई"
+    ],
+    "ta": [
+     "மாமியார"
+    ],
+    "hi-Latn": [
+     "saas"
+    ]
+   }
+  },
+  {
+   "id": "father_in_law",
+   "kind": "person",
+   "en": "my father-in-law",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "father-in-law",
+     "father in law"
+    ],
+    "hi": [
+     "ससुर "
+    ],
+    "mr": [
+     "सासरे",
+     "सासऱ्या"
+    ],
+    "ta": [
+     "மாமனார"
+    ],
+    "hi-Latn": [
+     "sasur "
+    ]
+   }
+  },
+  {
+   "id": "in_laws",
+   "kind": "person",
+   "en": "my in-laws",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "in-laws",
+     "in laws",
+     "inlaws",
+     "his parents",
+     "his family"
+    ],
+    "hi": [
+     "ससुराल"
+    ],
+    "mr": [
+     "सासरच",
+     "सासरकड"
+    ],
+    "ta": [
+     "கணவர் வீட்ட",
+     "கணவர் குடும்ப",
+     "மாமியார் வீட்ட"
+    ],
+    "hi-Latn": [
+     "sasural"
+    ]
+   }
+  },
+  {
+   "id": "partner",
+   "kind": "person",
+   "en": "my partner",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "live-in partner",
+     "my partner",
+     "boyfriend"
+    ],
+    "hi": [
+     "बॉयफ्रेंड",
+     "बॉयफ़्रेंड",
+     "लिव-इन"
+    ],
+    "mr": [
+     "बॉयफ्रेंड",
+     "जोडीदार"
+    ],
+    "ta": [
+     "காதலன"
+    ],
+    "hi-Latn": [
+     "boyfriend"
+    ]
+   }
+  },
+  {
+   "id": "ex",
+   "kind": "person",
+   "en": "my ex",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "my ex",
+     "ex-husband",
+     "ex-boyfriend",
+     "ex husband",
+     "ex boyfriend"
+    ],
+    "hi": [
+     "पूर्व पति",
+     "एक्स"
+    ],
+    "mr": [
+     "माजी नवर",
+     "एक्स"
+    ],
+    "ta": [
+     "முன்னாள்"
+    ],
+    "hi-Latn": [
+     "mera ex",
+     "ex boyfriend"
+    ]
+   }
+  },
+  {
+   "id": "manager",
+   "kind": "person",
+   "en": "my manager at work",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "manager",
+     "boss",
+     "supervisor",
+     "team lead"
+    ],
+    "hi": [
+     "मैनेजर",
+     "बॉस",
+     "सुपरवाइज़र",
+     "सुपरवाइजर",
+     "साहब"
+    ],
+    "mr": [
+     "मॅनेजर",
+     "व्यवस्थापक",
+     "बॉस",
+     "साहेब",
+     "वरिष्ठ"
+    ],
+    "ta": [
+     "மேலாளர",
+     "மேனேஜர",
+     "முதலாளி"
+    ],
+    "hi-Latn": [
+     "manager",
+     "boss"
+    ]
+   }
+  },
+  {
+   "id": "colleague",
+   "kind": "person",
+   "en": "my colleague at work",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "colleague",
+     "co-worker",
+     "coworker"
+    ],
+    "hi": [
+     "सहकर्मी",
+     "साथ काम करने वाल"
+    ],
+    "mr": [
+     "सहकारी",
+     "सहकाऱ्या"
+    ],
+    "ta": [
+     "சக ஊழிய",
+     "உடன் வேலை"
+    ],
+    "hi-Latn": [
+     "sahkarmi",
+     "colleague"
+    ]
+   }
+  },
+  {
+   "id": "neighbour",
+   "kind": "person",
+   "en": "my neighbour",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "neighbour",
+     "neighbor"
+    ],
+    "hi": [
+     "पड़ोसी"
+    ],
+    "mr": [
+     "शेजारी",
+     "शेजाऱ्या"
+    ],
+    "ta": [
+     "பக்கத்து வீட்ட",
+     "அண்டை வீட்ட"
+    ],
+    "hi-Latn": [
+     "padosi"
+    ]
+   }
+  },
+  {
+   "id": "father",
+   "kind": "person",
+   "en": "my father",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "my father",
+     "my dad"
+    ],
+    "hi": [
+     "मेरे पिता",
+     "पापा"
+    ],
+    "mr": [
+     "माझे वडील",
+     "माझ्या वडिल",
+     "बाबा"
+    ],
+    "ta": [
+     "அப்பா",
+     "என் தந்தை"
+    ],
+    "hi-Latn": [
+     "mere pita",
+     "papa"
+    ]
+   }
+  },
+  {
+   "id": "brother",
+   "kind": "person",
+   "en": "my brother",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "my brother"
+    ],
+    "hi": [
+     "मेरा भाई",
+     "मेरे भाई"
+    ],
+    "mr": [
+     "माझा भाऊ",
+     "माझ्या भाव"
+    ],
+    "ta": [
+     "என் அண்ணன்",
+     "என் சகோதர",
+     "என் தம்பி"
+    ],
+    "hi-Latn": [
+     "mera bhai",
+     "mere bhai"
+    ]
+   }
+  },
+  {
+   "id": "child",
+   "kind": "person",
+   "en": "my child",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "my child",
+     "my children",
+     "my kids",
+     "my son",
+     "my daughter"
+    ],
+    "hi": [
+     "बच्च",
+     "मेरा बेटा",
+     "मेरी बेटी",
+     "मेरे बेटे"
+    ],
+    "mr": [
+     "मुलाला",
+     "मुलीला",
+     "माझी मुल",
+     "माझा मुलगा",
+     "मुलांना"
+    ],
+    "ta": [
+     "குழந்தை",
+     "என் மகன்",
+     "என் மகள்"
+    ],
+    "hi-Latn": [
+     "bachch",
+     "bachon",
+     "mera beta",
+     "meri beti"
+    ]
+   }
+  },
+  {
+   "id": "stranger",
+   "kind": "person",
+   "en": "a man I do not know",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "stranger",
+     "unknown man",
+     "someone i don't know"
+    ],
+    "hi": [
+     "अनजान",
+     "अजनबी"
+    ],
+    "mr": [
+     "अनोळखी"
+    ],
+    "ta": [
+     "தெரியாத நப",
+     "அந்நியர",
+     "முன்பின் தெரியாத"
+    ],
+    "hi-Latn": [
+     "anjaan",
+     "ajnabi"
+    ]
+   }
+  },
+  {
+   "id": "beating",
+   "kind": "incident",
+   "en": "beats me",
+   "types": [],
+   "urgency": "elevated",
+   "terms": {
+    "en": [
+     "beat",
+     "hits me",
+     "hit me",
+     "hitting me",
+     "slap",
+     "kicks me",
+     "kicked me",
+     "punch",
+     "thrash"
+    ],
+    "hi": [
+     "मारता",
+     "मारते",
+     "मारती",
+     "मारा",
+     "मारपीट",
+     "पीटता",
+     "पीटते",
+     "पीटा",
+     "थप्पड़",
+     "हाथ उठा",
+     "मार रहा",
+     "मारने लग"
+    ],
+    "mr": [
+     "मारतो",
+     "मारतात",
+     "मारले",
+     "मारलं",
+     "मारहाण",
+     "थप्पड",
+     "हात उचल",
+     "मारत आहे"
+    ],
+    "ta": [
+     "அடிக்கிற",
+     "அடித்த",
+     "அடிப்ப",
+     "உதைக்க",
+     "அறைந்த"
+    ],
+    "hi-Latn": [
+     "maarta",
+     "marta",
+     "marte",
+     "maarte",
+     "maara",
+     "mara",
+     "maarpeet",
+     "marpeet",
+     "peetta",
+     "pitta",
+     "thappad",
+     "haath uth",
+     "mar raha",
+     "maar raha"
+    ]
+   }
+  },
+  {
+   "id": "threat",
+   "kind": "incident",
+   "en": "threatens me",
+   "types": [],
+   "urgency": "elevated",
+   "terms": {
+    "en": [
+     "threat"
+    ],
+    "hi": [
+     "धमकी",
+     "धमका"
+    ],
+    "mr": [
+     "धमकी",
+     "धमक्या",
+     "धमकाव"
+    ],
+    "ta": [
+     "மிரட்ட",
+     "அச்சுறுத்த"
+    ],
+    "hi-Latn": [
+     "dhamki",
+     "dhamka"
+    ]
+   }
+  },
+  {
+   "id": "thrown_out",
+   "kind": "incident",
+   "en": "wants to throw me out of the house",
+   "types": [
+    "domestic_violence"
+   ],
+   "urgency": "elevated",
+   "terms": {
+    "en": [
+     "throw me out",
+     "threw me out",
+     "thrown out",
+     "kicked me out",
+     "evict"
+    ],
+    "hi": [
+     "घर से निकाल",
+     "घर से बाहर",
+     "निकाल दूंगा",
+     "निकाल दूँगा",
+     "निकाल दिया"
+    ],
+    "mr": [
+     "घराबाहेर",
+     "घरातून काढ",
+     "घरातून हाकल",
+     "हाकलून"
+    ],
+    "ta": [
+     "வீட்டை விட்டு",
+     "வீட்டிலிருந்து வெளியே"
+    ],
+    "hi-Latn": [
+     "ghar se nikal",
+     "ghar se nikaal",
+     "ghar se bahar"
+    ]
+   }
+  },
+  {
+   "id": "emotional",
+   "kind": "incident",
+   "en": "insults and abuses me",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "insult",
+     "humiliat",
+     "taunt",
+     "abuse",
+     "torture"
+    ],
+    "hi": [
+     "गाली",
+     "गालियाँ",
+     "गालियां",
+     "ताने",
+     "अपमान",
+     "बेइज़्ज़ती",
+     "बेइज्जती",
+     "प्रताड़ित",
+     "परेशान कर"
+    ],
+    "mr": [
+     "शिवीगाळ",
+     "शिव्या",
+     "टोमणे",
+     "अपमान",
+     "छळ कर",
+     "त्रास दे"
+    ],
+    "ta": [
+     "திட்ட",
+     "அவமான",
+     "கொடுமை",
+     "துன்புறுத்த"
+    ],
+    "hi-Latn": [
+     "gaali",
+     "gali de",
+     "taane",
+     "beizzati",
+     "apmaan",
+     "pareshan"
+    ]
+   }
+  },
+  {
+   "id": "money_control",
+   "kind": "incident",
+   "en": "takes my money and gives me no money",
+   "types": [
+    "domestic_violence"
+   ],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "takes my salary",
+     "no money",
+     "doesn't give me money",
+     "does not give me money"
+    ],
+    "hi": [
+     "तनख़्वाह ले",
+     "तनख्वाह ले",
+     "पैसे नहीं देता",
+     "पैसे छीन",
+     "ख़र्च नहीं देता",
+     "खर्च नहीं देता"
+    ],
+    "mr": [
+     "पगार घेत",
+     "पैसे देत नाही",
+     "पैसे हिसकाव"
+    ],
+    "ta": [
+     "சம்பளத்தை எடுத்த",
+     "பணம் தருவதில்லை",
+     "பணம் கொடுப்பதில்லை"
+    ],
+    "hi-Latn": [
+     "paise nahi deta",
+     "salary le leta",
+     "kharcha nahi deta"
+    ]
+   }
+  },
+  {
+   "id": "dowry",
+   "kind": "incident",
+   "en": "demands dowry",
+   "types": [
+    "dowry"
+   ],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "dowry",
+     "dahej"
+    ],
+    "hi": [
+     "दहेज"
+    ],
+    "mr": [
+     "हुंडा",
+     "हुंड्या"
+    ],
+    "ta": [
+     "வரதட்சண"
+    ],
+    "hi-Latn": [
+     "dahej",
+     "dahez"
+    ]
+   }
+  },
+  {
+   "id": "money_demand",
+   "kind": "incident",
+   "en": "demands money from my parents",
+   "types": [
+    "dowry"
+   ],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "money from my parents",
+     "car from my"
+    ],
+    "hi": [
+     "मायके से पैसे",
+     "मायके से गाड़ी",
+     "मायके से लाओ",
+     "पैसे मांग",
+     "पैसे माँग",
+     "गाड़ी मांग",
+     "गाड़ी माँग"
+    ],
+    "mr": [
+     "माहेरून पैसे",
+     "माहेराहून पैसे",
+     "पैसे मागत",
+     "गाडी मागत"
+    ],
+    "ta": [
+     "பணம் கேட்",
+     "பணம் கொண்டு வா",
+     "கார் கேட்"
+    ],
+    "hi-Latn": [
+     "mayke se",
+     "maike se",
+     "paise maang",
+     "paise mang",
+     "gaadi maang",
+     "gadi mang"
+    ]
+   }
+  },
+  {
+   "id": "touch",
+   "kind": "incident",
+   "en": "touches me in a sexual way without my consent",
+   "types": [
+    "sexual_harassment"
+   ],
+   "urgency": "elevated",
+   "terms": {
+    "en": [
+     "touches me",
+     "touched me",
+     "touching me",
+     "grop",
+     "molest"
+    ],
+    "hi": [
+     "छूता",
+     "छूते",
+     "छुआ",
+     "छू रहा",
+     "छेड़",
+     "गलत तरीके से हाथ"
+    ],
+    "mr": [
+     "स्पर्श",
+     "हात लाव",
+     "अंगाला हात",
+     "छेड"
+    ],
+    "ta": [
+     "தொடுகிற",
+     "தொட்ட",
+     "தொடுவ",
+     "தகாத முறையில்",
+     "சீண்ட"
+    ],
+    "hi-Latn": [
+     "chhuta",
+     "chuta",
+     "chhua",
+     "chhoo",
+     "chedd",
+     "ched",
+     "galat tarike se"
+    ]
+   }
+  },
+  {
+   "id": "sexual_words",
+   "kind": "incident",
+   "en": "makes sexual comments",
+   "types": [
+    "sexual_harassment"
+   ],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "sexual comment",
+     "sexual remark",
+     "vulgar",
+     "obscene",
+     "lewd",
+     "dirty joke",
+     "dirty message"
+    ],
+    "hi": [
+     "गंदी बात",
+     "गंदे मैसेज",
+     "गंदे मज़ाक",
+     "अश्लील",
+     "भद्दी",
+     "गंदे कमेंट"
+    ],
+    "mr": [
+     "अश्लील",
+     "घाणेरड",
+     "लैंगिक शेर",
+     "लैंगिक टिप्प"
+    ],
+    "ta": [
+     "ஆபாச",
+     "பாலியல் ரீதி",
+     "கேவலமா"
+    ],
+    "hi-Latn": [
+     "gandi baat",
+     "gande message",
+     "ashleel",
+     "gande comment"
+    ]
+   }
+  },
+  {
+   "id": "harassment",
+   "kind": "incident",
+   "en": "harasses me sexually",
+   "types": [
+    "sexual_harassment"
+   ],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "sexual harass",
+     "sexually harass",
+     "sexual favour",
+     "sexual favor"
+    ],
+    "hi": [
+     "यौन उत्पीड़न",
+     "यौन शोषण"
+    ],
+    "mr": [
+     "लैंगिक छळ",
+     "लैंगिक अत्याचार"
+    ],
+    "ta": [
+     "பாலியல் தொல்லை",
+     "பாலியல் துன்புறுத்த"
+    ],
+    "hi-Latn": [
+     "yaun utpidan",
+     "yaun shoshan"
+    ]
+   }
+  },
+  {
+   "id": "job_threat",
+   "kind": "incident",
+   "en": "threatens my job",
+   "types": [
+    "POSH"
+   ],
+   "urgency": "elevated",
+   "terms": {
+    "en": [
+     "fire me",
+     "fired me",
+     "lose my job",
+     "terminate me"
+    ],
+    "hi": [
+     "नौकरी से निकाल",
+     "नौकरी छीन"
+    ],
+    "mr": [
+     "नोकरीवरून काढ",
+     "नोकरी घालव"
+    ],
+    "ta": [
+     "வேலையை விட்டு",
+     "வேலையிலிருந்து"
+    ],
+    "hi-Latn": [
+     "naukri se nikal",
+     "naukri se nikaal"
+    ]
+   }
+  },
+  {
+   "id": "following",
+   "kind": "incident",
+   "en": "follows me",
+   "types": [
+    "stalking"
+   ],
+   "urgency": "elevated",
+   "terms": {
+    "en": [
+     "follows me",
+     "following me",
+     "followed me",
+     "stalk"
+    ],
+    "hi": [
+     "पीछा कर",
+     "पीछे-पीछे"
+    ],
+    "mr": [
+     "पाठलाग",
+     "मागे मागे"
+    ],
+    "ta": [
+     "பின்தொடர",
+     "பின்னால் வருகிற"
+    ],
+    "hi-Latn": [
+     "peecha kar",
+     "picha kar"
+    ]
+   }
+  },
+  {
+   "id": "online_contact",
+   "kind": "incident",
+   "en": "keeps messaging me online again and again",
+   "types": [
+    "cyberstalking",
+    "stalking"
+   ],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "keeps messaging",
+     "keeps calling",
+     "fake account",
+     "fake profile",
+     "fake id"
+    ],
+    "hi": [
+     "बार-बार मैसेज",
+     "बार बार मैसेज",
+     "बार-बार फ़ोन",
+     "बार बार फोन",
+     "फ़ेक आईडी",
+     "फेक आईडी",
+     "नकली अकाउंट"
+    ],
+    "mr": [
+     "सारखे मेसेज",
+     "वारंवार मेसेज",
+     "सारखा फोन",
+     "बनावट अकाउंट",
+     "फेक आयडी"
+    ],
+    "ta": [
+     "தொடர்ந்து மெசேஜ்",
+     "திரும்பத் திரும்ப",
+     "போலி கணக்கு"
+    ],
+    "hi-Latn": [
+     "baar baar message",
+     "bar bar message",
+     "baar baar call",
+     "fake id"
+    ]
+   }
+  },
+  {
+   "id": "spying",
+   "kind": "incident",
+   "en": "monitors my phone and messages",
+   "types": [
+    "cyberstalking"
+   ],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "checks my phone",
+     "spyware",
+     "reads my messages",
+     "reading my messages",
+     "tracks my location",
+     "tracking my location"
+    ],
+    "hi": [
+     "फ़ोन चेक करता",
+     "फोन चेक करता",
+     "मैसेज पढ़ता",
+     "लोकेशन ट्रैक"
+    ],
+    "mr": [
+     "फोन तपास",
+     "मेसेज वाच",
+     "लोकेशन ट्रॅक"
+    ],
+    "ta": [
+     "போனை சோதிக்க",
+     "செய்திகளைப் படிக்க"
+    ],
+    "hi-Latn": [
+     "phone check karta",
+     "message padhta"
+    ]
+   }
+  },
+  {
+   "id": "images",
+   "kind": "incident",
+   "en": "shares my private photos without my consent",
+   "types": [
+    "image_abuse"
+   ],
+   "urgency": "elevated",
+   "terms": {
+    "en": [
+     "leaked my photo",
+     "leaked my video",
+     "share my photo",
+     "shared my photo",
+     "shared my private",
+     "post my photo",
+     "private photos",
+     "private pictures",
+     "nude",
+     "intimate photo",
+     "morphed"
+    ],
+    "hi": [
+     "फ़ोटो वायरल",
+     "फोटो वायरल",
+     "वीडियो वायरल",
+     "निजी तस्वीर",
+     "निजी फ़ोटो",
+     "निजी फोटो",
+     "अश्लील फोटो",
+     "फोटो डाल दूंगा",
+     "तस्वीरें डाल"
+    ],
+    "mr": [
+     "फोटो व्हायरल",
+     "व्हिडिओ व्हायरल",
+     "खाजगी फोटो",
+     "खासगी फोटो"
+    ],
+    "ta": [
+     "அந்தரங்க புகைப்பட",
+     "படங்களை வெளியிட",
+     "வீடியோவை வெளியிட"
+    ],
+    "hi-Latn": [
+     "photo viral",
+     "video viral",
+     "private photo"
+    ]
+   }
+  },
+  {
+   "id": "hidden_camera",
+   "kind": "incident",
+   "en": "recorded me with a hidden camera",
+   "types": [
+    "voyeurism",
+    "image_abuse"
+   ],
+   "urgency": "elevated",
+   "terms": {
+    "en": [
+     "hidden camera",
+     "spy cam",
+     "filmed me",
+     "recorded me while",
+     "peeping"
+    ],
+    "hi": [
+     "छिपा कैमरा",
+     "छुपा कैमरा",
+     "छिपकर वीडियो",
+     "नहाते समय"
+    ],
+    "mr": [
+     "छुपा कॅमेरा",
+     "लपवलेला कॅमेरा",
+     "आंघोळ करताना"
+    ],
+    "ta": [
+     "மறைந்திருந்த கேமரா",
+     "மறைக்கப்பட்ட கேமரா",
+     "ரகசிய கேமரா",
+     "குளிக்கும்போது"
+    ],
+    "hi-Latn": [
+     "chupa camera",
+     "hidden camera",
+     "nahate samay"
+    ]
+   }
+  },
+  {
+   "id": "office",
+   "kind": "place",
+   "en": "at the office",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "office",
+     "workplace",
+     "at work",
+     "factory",
+     "company"
+    ],
+    "hi": [
+     "ऑफ़िस",
+     "ऑफिस",
+     "दफ़्तर",
+     "दफ्तर",
+     "कार्यालय",
+     "काम की जगह",
+     "कंपनी",
+     "फ़ैक्ट्री",
+     "फैक्ट्री"
+    ],
+    "mr": [
+     "ऑफिस",
+     "ऑफीस",
+     "कार्यालय",
+     "कामाच्या ठिकाणी",
+     "कंपनी"
+    ],
+    "ta": [
+     "அலுவலக",
+     "ஆபீஸ",
+     "வேலை செய்யும் இட",
+     "நிறுவன"
+    ],
+    "hi-Latn": [
+     "office",
+     "daftar",
+     "company"
+    ]
+   }
+  },
+  {
+   "id": "home",
+   "kind": "place",
+   "en": "at home",
+   "types": [],
+   "urgency": null,
+   "terms": {
+    "en": [
+     "at home",
+     "in the house"
+    ],
+    "hi": [
+     "घर में",
+     "घर पर"
+    ],
+    "mr": [
+     "घरात",
+     "घरी"
+    ],
+    "ta": [
+     "வீட்டில்"
+    ],
+    "hi-Latn": [
+     "ghar mein",
+     "ghar me",
+     "ghar par"
+    ]
+   }
+  },
+  {
+   "id": "now",
+   "kind": "urgency",
+   "en": "right now",
+   "types": [],
+   "urgency": "emergency",
+   "terms": {
+    "en": [
+     "right now",
+     "is outside my door",
+     "at my door",
+     "is beating me",
+     "is hitting me",
+     "is attacking me",
+     "help me now"
+    ],
+    "hi": [
+     "अभी मार रहा",
+     "अभी मार रहे",
+     "अभी इसी वक़्त",
+     "अभी इसी वक्त",
+     "दरवाज़े पर खड़ा",
+     "दरवाजे पर खड़ा",
+     "दरवाज़ा तोड़",
+     "दरवाजा तोड़",
+     "बचाओ"
+    ],
+    "mr": [
+     "आत्ता मारत",
+     "आता मारत",
+     "दारात उभा",
+     "दार तोड",
+     "वाचवा"
+    ],
+    "ta": [
+     "இப்போது அடிக்க",
+     "இப்போ அடிக்க",
+     "கதவை உடைக்க",
+     "வாசலில் நிற்கிற",
+     "காப்பாற்ற"
+    ],
+    "hi-Latn": [
+     "abhi maar raha",
+     "abhi mar raha",
+     "darwaza tod",
+     "bachao"
+    ]
+   }
+  },
+  {
+   "id": "kill",
+   "kind": "urgency",
+   "en": "says he will kill me",
+   "types": [],
+   "urgency": "emergency",
+   "terms": {
+    "en": [
+     "kill me",
+     "kill my",
+     "going to kill",
+     "strangl",
+     "choked me",
+     "choking me"
+    ],
+    "hi": [
+     "जान से मार",
+     "मार डाल",
+     "मार दूंगा",
+     "मार दूँगा",
+     "गला दबा",
+     "गला घोंट"
+    ],
+    "mr": [
+     "जिवे मार",
+     "मारून टाक",
+     "ठार मार",
+     "गळा दाब"
+    ],
+    "ta": [
+     "கொன்று விடு",
+     "கொன்னுடு",
+     "கொலை",
+     "கழுத்தை நெரி"
+    ],
+    "hi-Latn": [
+     "jaan se maar",
+     "jaan se mar",
+     "maar dalega",
+     "mar dalega",
+     "maar dunga",
+     "mar dunga",
+     "gala daba"
+    ]
+   }
+  },
+  {
+   "id": "weapon",
+   "kind": "urgency",
+   "en": "has a weapon",
+   "types": [],
+   "urgency": "emergency",
+   "terms": {
+    "en": [
+     "knife",
+     "gun",
+     "weapon",
+     "kerosene",
+     "petrol",
+     "acid"
+    ],
+    "hi": [
+     "चाकू",
+     "बंदूक",
+     "तेज़ाब",
+     "तेजाब",
+     "केरोसिन",
+     "मिट्टी का तेल"
+    ],
+    "mr": [
+     "चाकू",
+     "सुरी",
+     "बंदूक",
+     "अॅसिड",
+     "रॉकेल"
+    ],
+    "ta": [
+     "கத்தி எடுத்த",
+     "கத்தியுடன்",
+     "கத்தியை",
+     "துப்பாக்கி",
+     "ஆசிட்",
+     "மண்ணெண்ணெய"
+    ],
+    "hi-Latn": [
+     "chaku",
+     "chaaku",
+     "bandook",
+     "tezaab",
+     "kerosene"
+    ]
+   }
+  },
+  {
+   "id": "injury",
+   "kind": "urgency",
+   "en": "I am badly hurt",
+   "types": [],
+   "urgency": "emergency",
+   "terms": {
+    "en": [
+     "bleeding",
+     "unconscious",
+     "can't breathe",
+     "cannot breathe",
+     "broken arm",
+     "broke my arm"
+    ],
+    "hi": [
+     "खून बह",
+     "ख़ून बह",
+     "बेहोश",
+     "साँस नहीं",
+     "सांस नहीं",
+     "हड्डी टूट"
+    ],
+    "mr": [
+     "रक्त येत",
+     "रक्त वाह",
+     "बेशुद्ध",
+     "श्वास घेता येत नाही"
+    ],
+    "ta": [
+     "இரத்தம்",
+     "ரத்தம்",
+     "மயக்க",
+     "மூச்சு விட முடிய"
+    ],
+    "hi-Latn": [
+     "khoon beh",
+     "khoon nikal",
+     "behosh",
+     "saans nahi"
+    ]
+   }
+  },
+  {
+   "id": "locked",
+   "kind": "urgency",
+   "en": "he has locked me inside",
+   "types": [],
+   "urgency": "emergency",
+   "terms": {
+    "en": [
+     "locked me in",
+     "locked me inside",
+     "locked in a room"
+    ],
+    "hi": [
+     "कमरे में बंद",
+     "बंद कर दिया",
+     "बंद कर रखा"
+    ],
+    "mr": [
+     "खोलीत बंद",
+     "कोंडून ठेव"
+    ],
+    "ta": [
+     "அறையில் பூட்டி",
+     "பூட்டி வைத்த"
+    ],
+    "hi-Latn": [
+     "kamre mein band",
+     "kamre me band",
+     "band kar diya"
+    ]
+   }
+  },
+  {
+   "id": "self_harm",
+   "kind": "urgency",
+   "en": "I am thinking about ending my life",
+   "types": [],
+   "urgency": "emergency",
+   "terms": {
+    "en": [
+     "suicid",
+     "kill myself",
+     "end my life",
+     "want to die",
+     "don't want to live"
+    ],
+    "hi": [
+     "आत्महत्या",
+     "मर जाना चाहती",
+     "जीना नहीं चाहती",
+     "जान दे दू",
+     "जान दे दूँ"
+    ],
+    "mr": [
+     "आत्महत्या",
+     "मरावंसं वाट",
+     "जगायचं नाही",
+     "जगायचे नाही"
+    ],
+    "ta": [
+     "தற்கொலை",
+     "சாக வேண்டும்",
+     "வாழ விருப்பமில்லை",
+     "செத்துடலாம்"
+    ],
+    "hi-Latn": [
+     "aatmahatya",
+     "suicide",
+     "mar jana chahti",
+     "jeena nahi chahti"
+    ]
+   }
+  },
+  {
+   "id": "fear",
+   "kind": "urgency",
+   "en": "I am afraid",
+   "types": [],
+   "urgency": "elevated",
+   "terms": {
+    "en": [
+     "afraid",
+     "scared",
+     "terrified",
+     "not safe"
+    ],
+    "hi": [
+     "डर लग",
+     "डरी हुई",
+     "डर रही",
+     "डर के"
+    ],
+    "mr": [
+     "भीती वाट",
+     "घाबरले",
+     "घाबरत"
+    ],
+    "ta": [
+     "பயமா",
+     "பயந்த",
+     "பயப்பட"
+    ],
+    "hi-Latn": [
+     "dar lag",
+     "dari hui",
+     "dar rahi"
+    ]
+   }
+  }
+ ]
+}

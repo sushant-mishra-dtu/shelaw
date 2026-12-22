@@ -1,0 +1,33 @@
+{
+  "id": "/app/1",
+  "name": "SheLaw",
+  "short_name": "SheLaw",
+  "description": "Know your rights and find help.",
+  "start_url": "/safety?as=shelaw",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "theme_color": "#115e59",
+  "background_color": "#fafaf9",
+  "icons": [
+    {
+      "src": "/icons/shelaw-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/shelaw-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/shelaw-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

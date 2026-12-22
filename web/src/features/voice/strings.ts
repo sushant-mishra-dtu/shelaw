@@ -1,0 +1,133 @@
+/** Screen words for the four launch languages. The other languages fall back to English. Needs a native speaker's check. */
+const en = {
+  chooseLanguage: "Your language",
+  calm: "Take your time. You can stop at any point.",
+  record: "Speak",
+  type: "Type instead",
+  pause: "Pause",
+  resume: "Continue",
+  finish: "I am done",
+  discard: "Delete",
+  recording: "Listening",
+  paused: "Paused. There is no hurry.",
+  voiceNotice:
+    "We remove hidden details from the recording on your phone, then send it to our server to turn it into words. The server does not keep it. Your voice itself can still be recognised, so type instead if that worries you.",
+  cleaning: "Removing hidden details on your phone",
+  transcribing: "Turning your words into text",
+  review: "Check your words before going on",
+  reviewHelp: "Change anything you like. Leave out names. Nothing more is sent until you press Continue.",
+  hideName: "Hide a name",
+  hide: "Hide",
+  proceed: "Continue",
+  working: "Reading what you wrote",
+  denied: "The microphone is blocked. You can allow it in your browser settings, or type instead.",
+  noMic: "We could not find a working microphone. You can type instead.",
+  noText: "We could not turn this into words. You can type instead.",
+  offlineSaved:
+    "There is no connection. Your recording is locked on this phone and we will try again when you are online. It is deleted after one day.",
+  offlineText: "There is no connection. Your words are still here. Please try again in a moment.",
+  startOver: "Start again",
+  listen: "Listen",
+  stop: "Stop",
+};
+export type Strings = typeof en;
+
+const hi: Strings = {
+  chooseLanguage: "आपकी भाषा",
+  calm: "आराम से बताइए। आप कभी भी रुक सकती हैं।",
+  record: "बोलिए",
+  type: "लिखकर बताइए",
+  pause: "रुकिए",
+  resume: "जारी रखें",
+  finish: "मेरी बात पूरी हुई",
+  discard: "हटाएँ",
+  recording: "हम सुन रहे हैं",
+  paused: "रुका हुआ है। कोई जल्दी नहीं है।",
+  voiceNotice:
+    "हम आपके फ़ोन पर ही रिकॉर्डिंग से छिपी जानकारी हटाते हैं, फिर उसे शब्दों में बदलने के लिए अपने सर्वर पर भेजते हैं। सर्वर उसे सहेजता नहीं है। आपकी आवाज़ फिर भी पहचानी जा सकती है, इसलिए चिंता हो तो लिखकर बताइए।",
+  cleaning: "आपके फ़ोन पर छिपी जानकारी हटाई जा रही है",
+  transcribing: "आपकी बात को शब्दों में बदला जा रहा है",
+  review: "आगे बढ़ने से पहले अपने शब्द देख लीजिए",
+  reviewHelp: "जो चाहें बदल लीजिए। नाम न लिखें। जब तक आप आगे बढ़ें नहीं दबातीं, और कुछ नहीं भेजा जाएगा।",
+  hideName: "कोई नाम छिपाएँ",
+  hide: "छिपाएँ",
+  proceed: "आगे बढ़ें",
+  working: "आपकी बात पढ़ी जा रही है",
+  denied: "माइक्रोफ़ोन बंद है। ब्राउज़र की सेटिंग में इसे चालू करें, या लिखकर बताइए।",
+  noMic: "माइक्रोफ़ोन नहीं मिला। आप लिखकर बता सकती हैं।",
+  noText: "हम इसे शब्दों में नहीं बदल पाए। आप लिखकर बता सकती हैं।",
+  offlineSaved:
+    "इंटरनेट नहीं है। आपकी रिकॉर्डिंग इसी फ़ोन पर ताले में है। इंटरनेट आने पर हम फिर कोशिश करेंगे। एक दिन बाद यह मिट जाती है।",
+  offlineText: "इंटरनेट नहीं है। आपके शब्द यहीं हैं। थोड़ी देर में फिर कोशिश करें।",
+  startOver: "फिर से शुरू करें",
+  listen: "सुनिए",
+  stop: "रोकें",
+};
+
+const mr: Strings = {
+  chooseLanguage: "तुमची भाषा",
+  calm: "सावकाश सांगा. तुम्ही कधीही थांबू शकता.",
+  record: "बोला",
+  type: "लिहून सांगा",
+  pause: "थांबा",
+  resume: "पुढे सुरू ठेवा",
+  finish: "माझे सांगून झाले",
+  discard: "हटवा",
+  recording: "आम्ही ऐकत आहोत",
+  paused: "थांबले आहे. घाई नाही.",
+  voiceNotice:
+    "आम्ही तुमच्या फोनवरच रेकॉर्डिंगमधील लपलेली माहिती काढतो आणि मग ते शब्दांत बदलण्यासाठी आमच्या सर्व्हरवर पाठवतो. सर्व्हर ते जपून ठेवत नाही. तरीही तुमचा आवाज ओळखला जाऊ शकतो, म्हणून काळजी वाटत असेल तर लिहून सांगा.",
+  cleaning: "तुमच्या फोनवर लपलेली माहिती काढत आहोत",
+  transcribing: "तुमचे बोलणे शब्दांत बदलत आहोत",
+  review: "पुढे जाण्याआधी तुमचे शब्द पाहा",
+  reviewHelp: "हवे ते बदला. नावे लिहू नका. तुम्ही पुढे जा दाबेपर्यंत आणखी काहीही पाठवले जाणार नाही.",
+  hideName: "एखादे नाव लपवा",
+  hide: "लपवा",
+  proceed: "पुढे जा",
+  working: "तुमचे म्हणणे वाचत आहोत",
+  denied: "मायक्रोफोन बंद आहे. ब्राउझरच्या सेटिंगमध्ये तो सुरू करा, किंवा लिहून सांगा.",
+  noMic: "मायक्रोफोन सापडला नाही. तुम्ही लिहून सांगू शकता.",
+  noText: "आम्ही हे शब्दांत बदलू शकलो नाही. तुम्ही लिहून सांगू शकता.",
+  offlineSaved:
+    "इंटरनेट नाही. तुमचे रेकॉर्डिंग याच फोनवर कुलूपबंद आहे. इंटरनेट आल्यावर आम्ही पुन्हा प्रयत्न करू. एका दिवसानंतर ते पुसले जाते.",
+  offlineText: "इंटरनेट नाही. तुमचे शब्द इथेच आहेत. थोड्या वेळाने पुन्हा प्रयत्न करा.",
+  startOver: "पुन्हा सुरू करा",
+  listen: "ऐका",
+  stop: "थांबवा",
+};
+
+const ta: Strings = {
+  chooseLanguage: "உங்கள் மொழி",
+  calm: "நிதானமாகச் சொல்லுங்கள். எப்போது வேண்டுமானாலும் நிறுத்தலாம்.",
+  record: "பேசுங்கள்",
+  type: "எழுதிச் சொல்லுங்கள்",
+  pause: "இடைநிறுத்து",
+  resume: "தொடரவும்",
+  finish: "சொல்லி முடித்துவிட்டேன்",
+  discard: "அழி",
+  recording: "கேட்கிறோம்",
+  paused: "இடைநிறுத்தப்பட்டது. அவசரம் இல்லை.",
+  voiceNotice:
+    "பதிவில் மறைந்துள்ள விவரங்களை உங்கள் போனிலேயே நீக்குகிறோம். பிறகு அதை எழுத்தாக மாற்ற எங்கள் சர்வருக்கு அனுப்புகிறோம். சர்வர் அதைச் சேமிக்காது. இருந்தாலும் உங்கள் குரலை அடையாளம் காண முடியும். கவலையாக இருந்தால் எழுதிச் சொல்லுங்கள்.",
+  cleaning: "மறைந்துள்ள விவரங்கள் உங்கள் போனில் நீக்கப்படுகின்றன",
+  transcribing: "உங்கள் பேச்சு எழுத்தாக மாற்றப்படுகிறது",
+  review: "தொடரும் முன் உங்கள் வார்த்தைகளைப் பாருங்கள்",
+  reviewHelp: "விரும்பியதை மாற்றலாம். பெயர்களை எழுத வேண்டாம். தொடரவும் என்பதை அழுத்தும் வரை வேறு எதுவும் அனுப்பப்படாது.",
+  hideName: "ஒரு பெயரை மறை",
+  hide: "மறை",
+  proceed: "தொடரவும்",
+  working: "நீங்கள் சொன்னதைப் படிக்கிறோம்",
+  denied: "மைக்ரோஃபோன் தடுக்கப்பட்டுள்ளது. உலாவி அமைப்பில் அனுமதிக்கவும், அல்லது எழுதிச் சொல்லுங்கள்.",
+  noMic: "மைக்ரோஃபோன் கிடைக்கவில்லை. நீங்கள் எழுதிச் சொல்லலாம்.",
+  noText: "இதை எழுத்தாக மாற்ற முடியவில்லை. நீங்கள் எழுதிச் சொல்லலாம்.",
+  offlineSaved:
+    "இணைப்பு இல்லை. உங்கள் பதிவு இந்தப் போனிலேயே பூட்டி வைக்கப்பட்டுள்ளது. இணைப்பு வந்ததும் மீண்டும் முயல்வோம். ஒரு நாளில் அது அழிக்கப்படும்.",
+  offlineText: "இணைப்பு இல்லை. உங்கள் வார்த்தைகள் இங்கேயே உள்ளன. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.",
+  startOver: "மீண்டும் தொடங்கு",
+  listen: "கேளுங்கள்",
+  stop: "நிறுத்து",
+};
+
+const ALL: Record<string, Strings> = { en, hi, mr, ta };
+export const stringsFor = (code: string): { t: Strings; lang: string } =>
+  code in ALL ? { t: ALL[code]!, lang: code } : { t: en, lang: "en" };

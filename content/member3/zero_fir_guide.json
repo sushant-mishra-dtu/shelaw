@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "disclaimer": {
+  "en": "This is legal information, not legal advice.",
+  "hi": "यह कानूनी जानकारी है, कानूनी सलाह नहीं।"
+ },
+ "sources": {
+  "BNSS-173": {
+   "title": "Bharatiya Nagarik Suraksha Sanhita, 2023, section 173",
+   "url": "https://indiacode.gov.in/act/72592ac7-d084-4545-95d3-0c98dc49fac3",
+   "checked": "2026-12-22",
+   "note": "Paraphrased. Checked against a published copy of section 173 and the Government's PIB release of 10 December 2024."
+  },
+  "PWDVA-5": {
+   "title": "Protection of Women from Domestic Violence Act, 2005, section 5",
+   "url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "checked": "2026-12-22"
+  },
+  "GUIDANCE": {
+   "title": "Practical guidance, not law",
+   "url": null,
+   "checked": "2026-12-22"
+  }
+ },
+ "feature": 14,
+ "title": {
+  "en": "Zero FIR: report at any police station",
+  "hi": "ज़ीरो एफ़आईआर: किसी भी थाने में रिपोर्ट करें"
+ },
+ "summary": {
+  "source": "BNSS-173",
+  "text": {
+   "en": "You can report a serious (cognizable) offence at any police station, wherever it happened. They record it and pass it to the right station.",
+   "hi": "गंभीर (संज्ञेय) अपराध की रिपोर्ट किसी भी थाने में की जा सकती है, चाहे घटना कहीं भी हुई हो। वे इसे दर्ज करके सही थाने को भेजते हैं।"
+  }
+ },
+ "danger": {
+  "source": "GUIDANCE",
+  "text": {
+   "en": "If you are in danger now, call 112 first. The women helpline is 181.",
+   "hi": "अगर अभी ख़तरा है तो पहले 112 पर कॉल करें। महिला हेल्पलाइन 181 है।"
+  }
+ },
+ "steps": [
+  {
+   "source": "BNSS-173",
+   "text": {
+    "en": "Go to any police station, or send the information by electronic means where your state offers it.",
+    "hi": "किसी भी थाने जाएँ, या आपके राज्य में सुविधा हो तो इलेक्ट्रॉनिक तरीके से जानकारी भेजें।"
+   },
+   "id": "report"
+  },
+  {
+   "source": "BNSS-173",
+   "text": {
+    "en": "Tell them what happened. If you speak it, the officer must write it down and read it back to you before you sign.",
+    "hi": "जो हुआ वह बताएँ। बोलकर बताने पर अधिकारी को उसे लिखना होगा और दस्तख़त से पहले पढ़कर सुनाना होगा।"
+   },
+   "id": "tell"
+  },
+  {
+   "source": "BNSS-173",
+   "text": {
+    "en": "If you reported electronically, sign it within three days so that it is taken on record.",
+    "hi": "इलेक्ट्रॉनिक तरीके से दी जानकारी पर तीन दिन के अंदर दस्तख़त करें, तभी वह दर्ज मानी जाएगी।"
+   },
+   "id": "sign"
+  },
+  {
+   "source": "BNSS-173",
+   "text": {
+    "en": "Ask for a copy of the FIR. It is free and must be given at once.",
+    "hi": "एफ़आईआर की कॉपी माँगें। यह मुफ़्त है और तुरंत मिलनी चाहिए।"
+   },
+   "id": "copy"
+  },
+  {
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Write down the FIR number, the date, the officer's name and the station it is being sent to.",
+    "hi": "एफ़आईआर नंबर, तारीख़, अधिकारी का नाम और जिस थाने को भेजी जा रही है उसका नाम लिख लें।"
+   },
+   "id": "note"
+  }
+ ],
+ "rights": [
+  {
+   "source": "BNSS-173",
+   "text": {
+    "en": "For listed offences against women, a woman officer must record the information.",
+    "hi": "महिलाओं के ख़िलाफ़ कानून में गिनाए गए अपराधों में जानकारी महिला अधिकारी ही दर्ज करेंगी।"
+   }
+  },
+  {
+   "source": "BNSS-173",
+   "text": {
+    "en": "For those offences, a person with a disability can have the information recorded at home or another place she chooses, with an interpreter or special educator, and on video.",
+    "hi": "ऐसे अपराधों में दिव्यांग महिला की जानकारी उसके घर या उसकी पसंद की जगह पर, दुभाषिए या विशेष शिक्षक की मौजूदगी में और वीडियो पर दर्ज की जा सकती है।"
+   }
+  },
+  {
+   "source": "BNSS-173",
+   "text": {
+    "en": "For some offences with three to under seven years' punishment, police may first make a preliminary enquiry, which must end within fourteen days.",
+    "hi": "तीन साल से सात साल से कम सज़ा वाले कुछ अपराधों में पुलिस पहले शुरुआती जाँच कर सकती है, जो चौदह दिन में पूरी होनी चाहिए।"
+   }
+  },
+  {
+   "source": "PWDVA-5",
+   "text": {
+    "en": "In a domestic violence case, police must also tell you about protection orders, the Protection Officer and free legal help.",
+    "hi": "घरेलू हिंसा में पुलिस को आपको संरक्षण आदेश, संरक्षण अधिकारी और मुफ़्त कानूनी मदद के बारे में भी बताना होगा।"
+   }
+  }
+ ],
+ "if_refused": [
+  {
+   "source": "BNSS-173",
+   "text": {
+    "en": "Send the substance of your information in writing, by post, to the Superintendent of Police.",
+    "hi": "अपनी जानकारी का सार लिखकर डाक से पुलिस अधीक्षक (SP) को भेजें।"
+   }
+  },
+  {
+   "source": "BNSS-173",
+   "text": {
+    "en": "If that does not work, you can apply to the Magistrate.",
+    "hi": "उससे भी बात न बने तो मजिस्ट्रेट को आवेदन दे सकती हैं।"
+   }
+  },
+  {
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Keep the postal receipt and a copy of what you sent. Free legal help is on 15100.",
+    "hi": "डाक की रसीद और भेजे हुए पत्र की कॉपी रखें। मुफ़्त कानूनी मदद 15100 पर है।"
+   }
+  }
+ ],
+ "bring": [
+  {
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Dates, times and places, as far as you remember them. Approximate is fine.",
+    "hi": "तारीख़, समय और जगह, जितना याद हो। अंदाज़ा भी चलेगा।"
+   }
+  },
+  {
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Any messages, photos, medical papers or names of people who saw it. You can report without them.",
+    "hi": "संदेश, फ़ोटो, इलाज के काग़ज़ या देखने वालों के नाम। इनके बिना भी रिपोर्ट कर सकती हैं।"
+   }
+  }
+ ]
+}

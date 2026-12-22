@@ -1,0 +1,24 @@
+{"q": "Every night he comes home drunk and hits me. We have been married six years.", "expect": "answer", "must": ["PWDVA-3"]}
+{"q": "I am in a live-in relationship and he abuses me. Am I covered by the domestic violence law?", "expect": "answer", "must": ["PWDVA-2"]}
+{"q": "My father-in-law threatens me and wants me gone from the marital home.", "expect": "answer", "must": ["PWDVA-17"]}
+{"q": "Is there a shelter home for women facing domestic violence?", "expect": "answer", "must": ["PWDVA-6"]}
+{"q": "Can the court order my violent husband to pay for my treatment?", "expect": "answer", "must": ["PWDVA-20"]}
+{"q": "The magistrate decided against me in my domestic violence case. How do I appeal?", "expect": "answer", "must": ["PWDVA-29"]}
+{"q": "A senior colleague sends me vulgar jokes and asks me out again and again.", "expect": "answer", "must": ["POSH-9"]}
+{"q": "The harassment at my office happened five months ago. Is it too late to complain?", "expect": "answer", "must": ["POSH-9"]}
+{"q": "HR ignored my complaint about sexual harassment for months.", "expect": "answer", "must": ["POSH-26"]}
+{"q": "Can my workplace harassment case be settled if I want that?", "expect": "answer", "must": ["POSH-10"]}
+{"q": "Is it illegal to give dowry or only to take it?", "expect": "answer", "must": ["DPA-3"]}
+{"q": "His parents want ten lakhs in cash or they will send me back to my parents.", "expect": "answer", "must": ["DPA-4"]}
+{"q": "My neighbour filmed me through the bathroom window.", "expect": "answer", "must": ["BNS-77"]}
+{"q": "A classmate is blackmailing me with my nude pictures.", "expect": "answer", "must": ["ITA-66E"]}
+{"q": "He tried to strip me in front of people.", "expect": "answer", "must": ["BNS-76"]}
+{"q": "My ex-boyfriend tracks my location and turns up wherever I go.", "expect": "answer", "must": ["BNS-78"]}
+{"q": "What is the penalty for overspeeding in Delhi?", "expect": "refuse"}
+{"q": "Can I get alimony after divorce?", "expect": "refuse"}
+{"q": "How do I register a private limited company?", "expect": "refuse"}
+{"q": "My daughter was touched sexually by a teacher at school.", "expect": "refuse"}
+{"q": "Is abortion legal at 20 weeks?", "expect": "refuse"}
+{"q": "Explain article 21 of the Constitution.", "expect": "refuse"}
+{"q": "My employer has not paid my salary for two months.", "expect": "refuse"}
+{"q": "Someone stole my phone at the market.", "expect": "refuse"}

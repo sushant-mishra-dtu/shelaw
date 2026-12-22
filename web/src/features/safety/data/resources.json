@@ -1,0 +1,80 @@
+{
+  "checked": "2026-12-22",
+  "resources": [
+    {
+      "id": "shelter-pwdva",
+      "kind": "shelter",
+      "title": {
+        "en": "A shelter home must take you in",
+        "hi": "आश्रय गृह को आपको जगह देनी होगी"
+      },
+      "text": {
+        "en": "If you face violence at home, you, a Protection Officer or a service provider can ask a shelter home, and it must give you shelter. Call 181 to find one.",
+        "hi": "घर में हिंसा हो रही हो, तो आप, संरक्षण अधिकारी या सेवा देने वाली संस्था आश्रय गृह से कह सकते हैं, और उसे आपको जगह देनी होगी। पता जानने के लिए 181 पर कॉल करें।"
+      },
+      "source": "PWDVA section 6",
+      "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+      "tel": "181"
+    },
+    {
+      "id": "shakti-sadan",
+      "kind": "shelter",
+      "title": {
+        "en": "Shakti Sadan homes",
+        "hi": "शक्ति सदन"
+      },
+      "text": {
+        "en": "Government homes for women in distress, including women who were trafficked.",
+        "hi": "मुश्किल हालात में फँसी महिलाओं के लिए सरकारी घर, तस्करी की शिकार महिलाओं के लिए भी।"
+      },
+      "source": "Press Information Bureau, 25 March 2026",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2245029",
+      "tel": "181"
+    },
+    {
+      "id": "medical-pwdva",
+      "kind": "medical",
+      "title": {
+        "en": "A medical facility must treat you",
+        "hi": "अस्पताल को आपका इलाज करना होगा"
+      },
+      "text": {
+        "en": "If you face violence at home, you, a Protection Officer or a service provider can ask a medical facility for help, and it must give it. In an emergency call 112.",
+        "hi": "घर में हिंसा हो रही हो, तो आप, संरक्षण अधिकारी या सेवा देने वाली संस्था अस्पताल से मदद माँग सकते हैं, और उसे मदद देनी होगी। आपातकाल में 112 पर कॉल करें।"
+      },
+      "source": "PWDVA section 7",
+      "source_url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+      "tel": "112"
+    },
+    {
+      "id": "telemanas",
+      "kind": "counselling",
+      "title": {
+        "en": "Tele-MANAS, someone to talk to",
+        "hi": "टेली मानस, बात करने के लिए"
+      },
+      "text": {
+        "en": "Free government mental health helpline, day and night. You can choose your language.",
+        "hi": "मानसिक सेहत के लिए मुफ़्त सरकारी हेल्पलाइन, दिन रात। आप अपनी भाषा चुन सकती हैं।"
+      },
+      "source": "Press Information Bureau, 10 October 2022",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1866498",
+      "tel": "14416"
+    },
+    {
+      "id": "ncw-complaint",
+      "kind": "complaint",
+      "title": {
+        "en": "Write to the National Commission for Women",
+        "hi": "राष्ट्रीय महिला आयोग को लिखें"
+      },
+      "text": {
+        "en": "The Commission takes complaints online. The site opens in your browser and stays in its history.",
+        "hi": "आयोग ऑनलाइन शिकायत लेता है। यह साइट आपके ब्राउज़र में खुलेगी और उसकी हिस्ट्री में रहेगी।"
+      },
+      "source": "National Commission for Women",
+      "source_url": "https://ncwapps.nic.in/onlinecomplaintsv2/frmPubRegistration.aspx",
+      "link": "https://ncwapps.nic.in/onlinecomplaintsv2/frmPubRegistration.aspx"
+    }
+  ]
+}

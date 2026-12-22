@@ -1,0 +1,195 @@
+{
+ "id": "work",
+ "title": {
+  "en": "Harassment at work",
+  "mr": "कामाच्या ठिकाणी छळ"
+ },
+ "disclaimer": {
+  "en": "This is legal information, not legal advice.",
+  "mr": "ही कायदेशीर माहिती आहे, कायदेशीर सल्ला नाही."
+ },
+ "plans": {
+  "en": {
+   "summary": "What you describe can be sexual harassment at work under the POSH Act. You can complain in writing and ask for interim help during the inquiry.",
+   "rights": [
+    {
+     "text": "Unwelcome touching, asking for sexual favours, sexual remarks, showing pornography and any other unwelcome sexual conduct count as sexual harassment.",
+     "citation_ids": [
+      "POSH-2"
+     ]
+    },
+    {
+     "text": "Threats about your job, interfering with your work or a hostile workplace connected with the harassment may also amount to sexual harassment.",
+     "citation_ids": [
+      "POSH-3"
+     ]
+    },
+    {
+     "text": "Your employer must provide a safe workplace, treat sexual harassment as misconduct and help you if you choose to go to the police.",
+     "citation_ids": [
+      "POSH-19"
+     ]
+    },
+    {
+     "text": "Your identity and the contents of your complaint must be kept confidential.",
+     "citation_ids": [
+      "POSH-16"
+     ]
+    },
+    {
+     "text": "Sexual harassment is also a crime: unwelcome touching with sexual overtures, asking for sexual favours, showing pornography against your will, or sexual remarks.",
+     "citation_ids": [
+      "BNS-75"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "If your workplace has no Internal Committee because it has fewer than ten workers, or your complaint is against the employer, go to the district's Local Committee.",
+     "citation_ids": [
+      "POSH-6"
+     ]
+    },
+    {
+     "text": "An employer who does not set up a committee or does not act can be fined up to fifty thousand rupees.",
+     "citation_ids": [
+      "POSH-26"
+     ]
+    }
+   ],
+   "next_steps": [
+    {
+     "text": "Give a written complaint to the Internal Committee, or the Local Committee, within three months of the last incident. They must help you write it if you cannot, and may extend the time by up to three months.",
+     "citation_ids": [
+      "POSH-9"
+     ]
+    },
+    {
+     "text": "While the inquiry runs, ask in writing for a transfer for you or for him, or for up to three months of extra leave.",
+     "citation_ids": [
+      "POSH-12"
+     ]
+    }
+   ]
+  },
+  "mr": {
+   "summary": "तुम्ही जे सांगितले ते POSH कायद्यानुसार कामाच्या ठिकाणचा लैंगिक छळ असू शकतो. तुम्ही लेखी तक्रार करू शकता आणि चौकशी चालू असताना तात्पुरती मदत मागू शकता.",
+   "rights": [
+    {
+     "text": "नकोसा स्पर्श, लैंगिक संबंधांची मागणी, लैंगिक शेरे, अश्लील चित्रे दाखवणे आणि इतर कोणतेही नकोसे लैंगिक वर्तन हा लैंगिक छळ आहे.",
+     "citation_ids": [
+      "POSH-2"
+     ]
+    },
+    {
+     "text": "छळाशी जोडलेली नोकरीची धमकी, कामात अडथळा किंवा त्रासदायक वातावरण हेही लैंगिक छळ ठरू शकते.",
+     "citation_ids": [
+      "POSH-3"
+     ]
+    },
+    {
+     "text": "मालकाने सुरक्षित कामाची जागा दिली पाहिजे, लैंगिक छळाला गैरवर्तन मानले पाहिजे आणि तुम्ही पोलिसांकडे जायचे ठरवले तर मदत केली पाहिजे.",
+     "citation_ids": [
+      "POSH-19"
+     ]
+    },
+    {
+     "text": "तुमची ओळख आणि तक्रारीतील मजकूर गोपनीय ठेवला पाहिजे.",
+     "citation_ids": [
+      "POSH-16"
+     ]
+    },
+    {
+     "text": "लैंगिक छळ हा गुन्हाही आहे: लैंगिक हेतूने नकोसा स्पर्श, लैंगिक संबंधांची मागणी, इच्छेविरुद्ध अश्लील चित्रे दाखवणे किंवा लैंगिक शेरे.",
+     "citation_ids": [
+      "BNS-75"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "दहापेक्षा कमी कर्मचारी असल्याने अंतर्गत समिती नसेल, किंवा तक्रार मालकाविरुद्ध असेल, तर जिल्ह्याच्या स्थानिक समितीकडे जा.",
+     "citation_ids": [
+      "POSH-6"
+     ]
+    },
+    {
+     "text": "समिती न नेमणाऱ्या किंवा कारवाई न करणाऱ्या मालकाला पन्नास हजार रुपयांपर्यंत दंड होऊ शकतो.",
+     "citation_ids": [
+      "POSH-26"
+     ]
+    }
+   ],
+   "next_steps": [
+    {
+     "text": "शेवटच्या घटनेपासून तीन महिन्यांच्या आत अंतर्गत समितीकडे किंवा स्थानिक समितीकडे लेखी तक्रार द्या. लिहिता येत नसेल तर त्यांनी मदत केली पाहिजे. ते मुदत आणखी तीन महिन्यांपर्यंत वाढवू शकतात.",
+     "citation_ids": [
+      "POSH-9"
+     ]
+    },
+    {
+     "text": "चौकशी चालू असताना तुमची किंवा त्याची बदली, किंवा तीन महिन्यांपर्यंत जादा रजा लेखी मागा.",
+     "citation_ids": [
+      "POSH-12"
+     ]
+    }
+   ]
+  }
+ },
+ "sources": {
+  "POSH-2": {
+   "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+   "section": "2",
+   "heading": "Definitions",
+   "source_url": "https://indiacode.gov.in/act/6497706b-d8a5-4486-a968-9975498de966/sections"
+  },
+  "POSH-3": {
+   "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+   "section": "3",
+   "heading": "Prevention of sexual harassment",
+   "source_url": "https://indiacode.gov.in/act/6497706b-d8a5-4486-a968-9975498de966/sections"
+  },
+  "POSH-19": {
+   "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+   "section": "19",
+   "heading": "Duties of employer",
+   "source_url": "https://indiacode.gov.in/act/6497706b-d8a5-4486-a968-9975498de966/sections"
+  },
+  "POSH-16": {
+   "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+   "section": "16",
+   "heading": "Prohibition of publication or making known contents of complaint and inquiry proceedings",
+   "source_url": "https://indiacode.gov.in/act/6497706b-d8a5-4486-a968-9975498de966/sections"
+  },
+  "BNS-75": {
+   "act": "Bharatiya Nyaya Sanhita, 2023",
+   "section": "75",
+   "heading": "Sexual harassment",
+   "source_url": "https://indiacode.gov.in/act/4bb3e636-ed67-4731-8fb1-7ebfd83e1584/sections"
+  },
+  "POSH-6": {
+   "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+   "section": "6",
+   "heading": "Constitution and jurisdiction of Local Committee",
+   "source_url": "https://indiacode.gov.in/act/6497706b-d8a5-4486-a968-9975498de966/sections"
+  },
+  "POSH-26": {
+   "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+   "section": "26",
+   "heading": "Penalty for non-compliance with provisions of Act",
+   "source_url": "https://indiacode.gov.in/act/6497706b-d8a5-4486-a968-9975498de966/sections"
+  },
+  "POSH-9": {
+   "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+   "section": "9",
+   "heading": "Complaint of sexual harassment",
+   "source_url": "https://indiacode.gov.in/act/6497706b-d8a5-4486-a968-9975498de966/sections"
+  },
+  "POSH-12": {
+   "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+   "section": "12",
+   "heading": "Action during pendency of inquiry",
+   "source_url": "https://indiacode.gov.in/act/6497706b-d8a5-4486-a968-9975498de966/sections"
+  }
+ }
+}

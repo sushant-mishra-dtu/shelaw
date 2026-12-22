@@ -1,0 +1,362 @@
+{
+ "version": 1,
+ "disclaimer": {
+  "en": "This is legal information, not legal advice.",
+  "hi": "यह कानूनी जानकारी है, कानूनी सलाह नहीं।"
+ },
+ "sources": {
+  "GUIDANCE": {
+   "title": "Practical guidance, not law",
+   "url": null,
+   "checked": "2026-12-22"
+  },
+  "PWDVA-7": {
+   "title": "Protection of Women from Domestic Violence Act, 2005, section 7",
+   "url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "checked": "2026-12-22"
+  }
+ },
+ "feature": 18,
+ "title": {
+  "en": "Evidence checklist",
+  "hi": "सबूत की सूची"
+ },
+ "note": {
+  "source": "GUIDANCE",
+  "text": {
+   "en": "Collect only what is safe to collect. You can report without any of this.",
+   "hi": "वही जुटाएँ जो सुरक्षित हो। इनमें से कुछ भी न हो तब भी रिपोर्ट कर सकती हैं।"
+  }
+ },
+ "groups": [
+  {
+   "id": "injury",
+   "tags": [
+    "domestic_violence",
+    "sexual_harassment"
+   ],
+   "title": {
+    "en": "Injury and medical",
+    "hi": "चोट और इलाज"
+   },
+   "items": [
+    {
+     "id": "see_doctor",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "See a doctor and ask for the medical papers.",
+      "hi": "डॉक्टर को दिखाएँ और इलाज के काग़ज़ लें।"
+     },
+     "why": {
+      "en": "A dated medical record supports what you say.",
+      "hi": "तारीख़ वाला मेडिकल रिकॉर्ड आपकी बात को मज़बूत करता है।"
+     }
+    },
+    {
+     "id": "medical_duty",
+     "source": "PWDVA-7",
+     "text": {
+      "en": "Ask for treatment even if there is no police report yet.",
+      "hi": "पुलिस रिपोर्ट न हो तब भी इलाज माँगें।"
+     },
+     "why": {
+      "en": "Under this Act, a notified medical facility must give aid when asked.",
+      "hi": "इस कानून में अधिसूचित अस्पताल को माँगने पर इलाज देना होता है।"
+     }
+    },
+    {
+     "id": "injury_photos",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Take one clear photo of each injury and one from further back.",
+      "hi": "हर चोट की एक साफ़ फ़ोटो पास से और एक थोड़ी दूर से लें।"
+     },
+     "why": {
+      "en": "Together they show the injury and whose it is.",
+      "hi": "दोनों मिलकर चोट और व्यक्ति दोनों दिखाती हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "digital",
+   "tags": [
+    "cyberstalking",
+    "stalking",
+    "image_abuse",
+    "POSH",
+    "domestic_violence"
+   ],
+   "title": {
+    "en": "Messages, calls and online",
+    "hi": "संदेश, कॉल और ऑनलाइन"
+   },
+   "items": [
+    {
+     "id": "keep_original",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Keep the original message. Do not delete, edit or crop it.",
+      "hi": "असली संदेश रखें। उसे मिटाएँ, बदलें या काटें नहीं।"
+     },
+     "why": {
+      "en": "The original carries details that a screenshot loses.",
+      "hi": "असली संदेश में वे जानकारियाँ होती हैं जो स्क्रीनशॉट में नहीं आतीं।"
+     }
+    },
+    {
+     "id": "full_screenshot",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Take screenshots that show the sender, the date and the time.",
+      "hi": "ऐसा स्क्रीनशॉट लें जिसमें भेजने वाला, तारीख़ और समय दिखे।"
+     },
+     "why": {
+      "en": "They help link the message to the person.",
+      "hi": "इससे संदेश को व्यक्ति से जोड़ने में मदद मिलती है।"
+     }
+    },
+    {
+     "id": "save_link",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Note the profile name and full web address.",
+      "hi": "प्रोफ़ाइल का नाम और पूरा वेब पता लिख लें।"
+     },
+     "why": {
+      "en": "Accounts and posts can disappear.",
+      "hi": "अकाउंट और पोस्ट हट सकते हैं।"
+     }
+    },
+    {
+     "id": "no_forward",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Do not forward private images to anyone, even as proof. Show them to the officer.",
+      "hi": "निजी तस्वीरें किसी को न भेजें, सबूत के तौर पर भी नहीं। अधिकारी को दिखाएँ।"
+     },
+     "why": {
+      "en": "Sending them on spreads the harm.",
+      "hi": "आगे भेजने से नुकसान और फैलता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dowry_money",
+   "tags": [
+    "dowry",
+    "domestic_violence"
+   ],
+   "title": {
+    "en": "Dowry, money and property",
+    "hi": "दहेज, पैसे और संपत्ति"
+   },
+   "items": [
+    {
+     "id": "stridhan_list",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "List your stridhan and gifts, with bills and wedding photos if you have them.",
+      "hi": "अपने स्त्रीधन और तोहफ़ों की सूची बनाएँ, बिल और शादी की फ़ोटो हों तो साथ रखें।"
+     },
+     "why": {
+      "en": "It helps when you ask for them back.",
+      "hi": "इन्हें वापस माँगते समय काम आती है।"
+     }
+    },
+    {
+     "id": "payments",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Keep bank statements, transfers and messages that ask for money.",
+      "hi": "बैंक स्टेटमेंट, ट्रांसफ़र और पैसे माँगने वाले संदेश रखें।"
+     },
+     "why": {
+      "en": "They show the demand and the payment.",
+      "hi": "इनसे माँग और भुगतान दोनों दिखते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "workplace",
+   "tags": [
+    "POSH"
+   ],
+   "title": {
+    "en": "At work",
+    "hi": "काम की जगह पर"
+   },
+   "items": [
+    {
+     "id": "work_diary",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Write the date, place, words used and who was present after each incident.",
+      "hi": "हर घटना के बाद तारीख़, जगह, कहे गए शब्द और मौजूद लोगों के नाम लिखें।"
+     },
+     "why": {
+      "en": "The complaint period runs from the last incident, so dates matter.",
+      "hi": "शिकायत की अवधि आख़िरी घटना से गिनी जाती है, इसलिए तारीख़ ज़रूरी है।"
+     }
+    },
+    {
+     "id": "work_mail",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Save emails, chats and changes to your shifts or reviews after you objected.",
+      "hi": "आपके मना करने के बाद आए ईमेल, चैट और शिफ़्ट या रिव्यू में बदलाव संभालें।"
+     },
+     "why": {
+      "en": "They can show threats to your job.",
+      "hi": "इनसे नौकरी की धमकी दिख सकती है।"
+     }
+    },
+    {
+     "id": "complaint_copy",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Keep a dated copy of the complaint you give the committee.",
+      "hi": "समिति को दी शिकायत की तारीख़ वाली कॉपी रखें।"
+     },
+     "why": {
+      "en": "It proves when you complained.",
+      "hi": "इससे साबित होता है कि शिकायत कब की।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "tags": [
+    "domestic_violence",
+    "dowry",
+    "POSH",
+    "stalking",
+    "sexual_harassment",
+    "voyeurism"
+   ],
+   "title": {
+    "en": "People and notes",
+    "hi": "लोग और नोट"
+   },
+   "items": [
+    {
+     "id": "witnesses",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Note the names of people who saw or heard it, or whom you told soon after.",
+      "hi": "देखने, सुनने वालों या जिन्हें आपने तुरंत बताया, उनके नाम लिखें।"
+     },
+     "why": {
+      "en": "They may be able to speak to it later.",
+      "hi": "वे बाद में बता सकते हैं।"
+     }
+    },
+    {
+     "id": "diary",
+     "source": "GUIDANCE",
+     "text": {
+      "en": "Write down what happened while you remember it, with dates.",
+      "hi": "याद रहते हुए तारीख़ के साथ लिख लें कि क्या हुआ।"
+     },
+     "why": {
+      "en": "Notes made early are easier to rely on.",
+      "hi": "जल्दी लिखे नोट ज़्यादा भरोसेमंद होते हैं।"
+     }
+    }
+   ]
+  }
+ ],
+ "packaging": [
+  {
+   "id": "dry_paper",
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Put clothes or cloth items in separate clean paper bags, once dry. Do not wash them.",
+    "hi": "कपड़े सूखने पर अलग-अलग साफ़ काग़ज़ के थैलों में रखें। उन्हें धोएँ नहीं।"
+   },
+   "why": {
+    "en": "Plastic traps damp and damages traces.",
+    "hi": "प्लास्टिक में नमी रहती है और निशान ख़राब होते हैं।"
+   }
+  },
+  {
+   "id": "touch_less",
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Handle each thing as little as possible, by its edges or with gloves.",
+    "hi": "हर चीज़ को कम से कम छुएँ, किनारे से या दस्ताने पहनकर।"
+   },
+   "why": {
+    "en": "Touching can add or wipe off marks.",
+    "hi": "छूने से निशान मिट या जुड़ सकते हैं।"
+   }
+  },
+  {
+   "id": "seal_sign",
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Close the bag with tape, then sign and date across the tape edge.",
+    "hi": "थैले को टेप से बंद करें और टेप के किनारे पर दस्तख़त व तारीख़ लिखें।"
+   },
+   "why": {
+    "en": "A broken signature shows that someone opened it.",
+    "hi": "दस्तख़त टूटा हो तो पता चलता है कि किसी ने खोला है।"
+   }
+  },
+  {
+   "id": "label",
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Write on the bag what is inside, where and when you found it, and who has kept it.",
+    "hi": "थैले पर लिखें कि अंदर क्या है, कहाँ और कब मिला, और किसके पास रहा।"
+   },
+   "why": {
+    "en": "It shows where the item has been.",
+    "hi": "इससे पता चलता है कि चीज़ कहाँ-कहाँ रही।"
+   }
+  },
+  {
+   "id": "handover",
+   "source": "GUIDANCE",
+   "text": {
+    "en": "When you hand it over, ask for a receipt with the date and the officer's name.",
+    "hi": "सौंपते समय तारीख़ और अधिकारी के नाम वाली रसीद माँगें।"
+   },
+   "why": {
+    "en": "It records who has it now.",
+    "hi": "इससे दर्ज रहता है कि अब यह किसके पास है।"
+   }
+  },
+  {
+   "id": "digital_hash",
+   "source": "GUIDANCE",
+   "text": {
+    "en": "For digital files, keep the original untouched and work on a copy. The vault's file fingerprint (SHA-256) shows if a file changes.",
+    "hi": "डिजिटल फ़ाइल की असली कॉपी जैसी है वैसी रखें और नकल पर काम करें। वॉल्ट का फ़ाइल फ़िंगरप्रिंट (SHA-256) बदलाव दिखा देता है।"
+   },
+   "why": {
+    "en": "A changed file gives a different fingerprint.",
+    "hi": "फ़ाइल बदले तो फ़िंगरप्रिंट भी बदल जाता है।"
+   }
+  }
+ ],
+ "safety": [
+  {
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Keep copies somewhere he cannot reach, such as with a person you trust.",
+    "hi": "कॉपी ऐसी जगह रखें जहाँ वह न पहुँच सके, जैसे किसी भरोसेमंद व्यक्ति के पास।"
+   }
+  },
+  {
+   "source": "GUIDANCE",
+   "text": {
+    "en": "Do not take a risk to get evidence. Your safety comes first.",
+    "hi": "सबूत के लिए ख़तरा न उठाएँ। आपकी सुरक्षा पहले है।"
+   }
+  }
+ ]
+}

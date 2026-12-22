@@ -1,0 +1,43 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# node / next
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+coverage/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# local model and index data
+models/
+.qdrant/
+live-check-results*.json
+
+# recordings never belong in the repo
+*.wav
+*.webm
+*.ogg
+*.mp3
+*.m4a
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store

@@ -49,7 +49,13 @@ export function VoiceCapture({ onComplete, initialLanguage = "hi" }: { onComplet
 
   useEffect(
     () => () => {
-      live.current?.cancel();
+      // Also runs when the app locks itself over this screen. Typed words stay, a running recording does not.
+      if (live.current) {
+        live.current.cancel();
+        live.current = null;
+        setRecording(null);
+        setStep("start");
+      }
       dictation.current?.stop();
     },
     [],

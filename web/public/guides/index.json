@@ -1,0 +1,25 @@
+{
+ "guides": [
+  {
+   "id": "home",
+   "title": {
+    "en": "Violence at home and dowry",
+    "hi": "घर में हिंसा और दहेज"
+   }
+  },
+  {
+   "id": "work",
+   "title": {
+    "en": "Harassment at work",
+    "mr": "कामाच्या ठिकाणी छळ"
+   }
+  },
+  {
+   "id": "danger",
+   "title": {
+    "en": "When you are in danger",
+    "hi": "जब आप ख़तरे में हों"
+   }
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+  "checked": "2026-12-22",
+  "list_year": 2022,
+  "source_url": "https://wcd.delhi.gov.in/sites/default/files/WCD/generic_multiple_files/listsakhi-osc-2022_1.pdf",
+  "state": "Delhi",
+  "note": "Addresses and office emails come from the Delhi government's 2022 list. Staff names and personal numbers in that list are left out on purpose. approx is a rough point, set by hand and used only to put the nearest centre first. It is not a map position.",
+  "services": {
+    "text": {
+      "en": "One Stop Centres give medical aid, legal aid and advice, temporary shelter, help with the police and counselling, in one place.",
+      "hi": "वन स्टॉप सेंटर में इलाज, कानूनी मदद और सलाह, कुछ समय के लिए ठहरने की जगह, पुलिस की मदद और काउंसलिंग एक ही जगह मिलती है।"
+    },
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2294887"
+  },
+  "centres": [
+    {
+      "id": "shahdara",
+      "district": {
+        "en": "Shahdara",
+        "hi": "शाहदरा"
+      },
+      "address": "IHBAS Hospital Complex, Shahdara, Delhi 110095",
+      "email": "sakhioscshahdara@gmail.com",
+      "approx": [
+        28.68,
+        77.32
+      ],
+      "areas": "dilshad garden ihbas"
+    },
+    {
+      "id": "east",
+      "district": {
+        "en": "East Delhi",
+        "hi": "पूर्वी दिल्ली"
+      },
+      "address": "Lal Bahadur Shastri Hospital, Gate No. 3, Khichripur, Delhi 110091",
+      "email": "oscsakhieastt@gmail.com",
+      "approx": [
+        28.62,
+        77.32
+      ],
+      "areas": "khichripur mayur vihar laxmi nagar"
+    },
+    {
+      "id": "south-east",
+      "district": {
+        "en": "South East Delhi",
+        "hi": "दक्षिण पूर्वी दिल्ली"
+      },
+      "address": "Office of the DM South East Delhi, Old Gargi College building, behind LSR, Lajpat Nagar IV, Delhi 110024",
+      "email": "oscsoutheastdelhilajpatnagar@gmail.com",
+      "approx": [
+        28.57,
+        77.24
+      ],
+      "areas": "lajpat nagar kalkaji okhla"
+    },
+    {
+      "id": "south",
+      "district": {
+        "en": "South Delhi",
+        "hi": "दक्षिणी दिल्ली"
+      },
+      "address": "Pt. Madan Mohan Malviya Hospital, 1st Floor, Hostel Block, Malviya Nagar, Delhi 110068",
+      "email": "southonestopcenter@gmail.com",
+      "approx": [
+        28.53,
+        77.21
+      ],
+      "areas": "malviya nagar saket hauz khas mehrauli"
+    },
+    {
+      "id": "south-west",
+      "district": {
+        "en": "South West Delhi",
+        "hi": "दक्षिण पश्चिमी दिल्ली"
+      },
+      "address": "1st and 2nd Floor, Hostel Block, Dada Dev Hospital Complex, Palam Road, Dabri More, Vijay Enclave, New Delhi 110045",
+      "email": "oscbandanadabri@yahoo.com",
+      "approx": [
+        28.61,
+        77.08
+      ],
+      "areas": "dabri dwarka palam najafgarh"
+    },
+    {
+      "id": "new-delhi",
+      "district": {
+        "en": "New Delhi",
+        "hi": "नई दिल्ली"
+      },
+      "address": "Vyamshala, Gram Sabha Building, Samalakha Village, Delhi 110037",
+      "email": "oscsamalakha12@gmail.com",
+      "approx": [
+        28.53,
+        77.09
+      ],
+      "areas": "samalakha kapashera vasant vihar"
+    },
+    {
+      "id": "north",
+      "district": {
+        "en": "North Delhi",
+        "hi": "उत्तरी दिल्ली"
+      },
+      "address": "Babu Jagjivan Ram Hospital Complex, Jahangirpuri, Delhi 110033",
+      "email": "sakhioscbjrm@gmail.com",
+      "approx": [
+        28.73,
+        77.17
+      ],
+      "areas": "jahangirpuri model town alipur narela"
+    },
+    {
+      "id": "west",
+      "district": {
+        "en": "West Delhi",
+        "hi": "पश्चिमी दिल्ली"
+      },
+      "address": "Superintendent residence, Nirmal Chhaya Complex, Jail Road, Hari Nagar, Delhi 110064",
+      "email": "sakhionestopcenterwest19@gmail.com",
+      "approx": [
+        28.62,
+        77.1
+      ],
+      "areas": "hari nagar rajouri garden tilak nagar janakpuri"
+    },
+    {
+      "id": "central",
+      "district": {
+        "en": "Central Delhi",
+        "hi": "मध्य दिल्ली"
+      },
+      "address": "Room No. 201 to 207, 2nd Floor, Special Ward, LNJP Hospital, Gate No. 2, Bahadur Shah Zafar Marg, Delhi 110002",
+      "email": "sakhiosccentral@gmail.com",
+      "approx": [
+        28.64,
+        77.24
+      ],
+      "areas": "daryaganj karol bagh lnjp"
+    },
+    {
+      "id": "north-west",
+      "district": {
+        "en": "North West Delhi",
+        "hi": "उत्तर पश्चिमी दिल्ली"
+      },
+      "address": "Dr. Baba Saheb Ambedkar Hospital, Sector 6, Rohini, Delhi 110085",
+      "email": "oscnorthwest@gmail.com",
+      "approx": [
+        28.71,
+        77.11
+      ],
+      "areas": "rohini pitampura kanjhawala"
+    },
+    {
+      "id": "north-east",
+      "district": {
+        "en": "North East Delhi",
+        "hi": "उत्तर पूर्वी दिल्ली"
+      },
+      "address": "2nd Floor, Jag Pravesh Chandra Hospital, Shastri Park, Delhi 110053",
+      "email": "sakhioscone@gmail.com",
+      "approx": [
+        28.67,
+        77.26
+      ],
+      "areas": "shastri park seelampur karawal nagar"
+    }
+  ]
+}

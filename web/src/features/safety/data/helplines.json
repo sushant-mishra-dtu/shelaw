@@ -1,0 +1,89 @@
+{
+  "checked": "2026-12-22",
+  "helplines": [
+    {
+      "id": "erss",
+      "number": "112",
+      "primary": true,
+      "name": {
+        "en": "Emergency",
+        "hi": "आपातकाल"
+      },
+      "for": {
+        "en": "Police, ambulance and fire. Call now if you are in danger.",
+        "hi": "पुलिस, एम्बुलेंस और दमकल। ख़तरा हो तो अभी कॉल करें।"
+      },
+      "source_url": "https://www.ncw.gov.in/other-useful-helplines/"
+    },
+    {
+      "id": "whl",
+      "number": "181",
+      "primary": true,
+      "name": {
+        "en": "Women's helpline",
+        "hi": "महिला हेल्पलाइन"
+      },
+      "for": {
+        "en": "Help and advice, and the way to a One Stop Centre near you.",
+        "hi": "मदद और सलाह, और आपके पास के वन स्टॉप सेंटर तक पहुँचने का रास्ता।"
+      },
+      "source_url": "https://www.ncw.gov.in/other-useful-helplines/"
+    },
+    {
+      "id": "ncw",
+      "number": "14490",
+      "primary": true,
+      "name": {
+        "en": "National Commission for Women",
+        "hi": "राष्ट्रीय महिला आयोग"
+      },
+      "for": {
+        "en": "24-hour helpline of the Commission.",
+        "hi": "आयोग की 24 घंटे की हेल्पलाइन।"
+      },
+      "source_url": "https://www.ncw.gov.in/other-useful-helplines/"
+    },
+    {
+      "id": "childline",
+      "number": "1098",
+      "primary": false,
+      "name": {
+        "en": "Child helpline",
+        "hi": "चाइल्ड हेल्पलाइन"
+      },
+      "for": {
+        "en": "If a child is in danger or needs help.",
+        "hi": "अगर कोई बच्चा ख़तरे में है या उसे मदद चाहिए।"
+      },
+      "source_url": "https://www.ncw.gov.in/other-useful-helplines/"
+    },
+    {
+      "id": "cyber",
+      "number": "1930",
+      "primary": false,
+      "name": {
+        "en": "Cyber crime helpline",
+        "hi": "साइबर अपराध हेल्पलाइन"
+      },
+      "for": {
+        "en": "To report cyber crime.",
+        "hi": "साइबर अपराध की शिकायत के लिए।"
+      },
+      "source_url": "https://www.ncw.gov.in/other-useful-helplines/"
+    },
+    {
+      "id": "legal",
+      "number": "15100",
+      "primary": false,
+      "name": {
+        "en": "Free legal aid (NALSA)",
+        "hi": "मुफ़्त कानूनी मदद (नालसा)"
+      },
+      "for": {
+        "en": "Free legal help. Every woman can ask for it, whatever her income.",
+        "hi": "मुफ़्त कानूनी मदद। आमदनी कितनी भी हो, हर महिला माँग सकती है।"
+      },
+      "source_url": "https://nalsa.gov.in/faqs/"
+    }
+  ]
+}

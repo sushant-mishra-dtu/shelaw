@@ -1,0 +1,26 @@
+{
+  "checked": "2026-12-22",
+  "helpline": "15100",
+  "apply_url": "https://scourtapp.nic.in/LSMS_New/",
+  "site_url": "https://nalsa.gov.in/",
+  "source": {
+    "act": "Legal Services Authorities Act, 1987",
+    "section": "12(c)",
+    "quote": "A woman or a child;",
+    "url": "https://nalsa.gov.in/faqs/"
+  },
+  "points": [
+    {
+      "en": "Every woman can ask for free legal help under section 12(c), whatever her income.",
+      "hi": "धारा 12(c) के तहत हर महिला मुफ़्त कानूनी मदद माँग सकती है, आमदनी कितनी भी हो।"
+    },
+    {
+      "en": "You can apply in person, by post or online.",
+      "hi": "आप ख़ुद जाकर, डाक से या ऑनलाइन आवेदन कर सकती हैं।"
+    },
+    {
+      "en": "Go to the legal services office at your taluka, district, state or High Court.",
+      "hi": "अपनी तालुका, ज़िले, राज्य या हाई कोर्ट के कानूनी सेवा कार्यालय में जाइए।"
+    }
+  ]
+}

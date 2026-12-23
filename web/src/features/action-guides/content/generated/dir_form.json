@@ -1,0 +1,764 @@
+{
+ "version": 1,
+ "disclaimer": {
+  "en": "This is legal information, not legal advice.",
+  "hi": "यह कानूनी जानकारी है, कानूनी सलाह नहीं।"
+ },
+ "sources": {
+  "PWDVR-FORM-I": {
+   "title": "Protection of Women from Domestic Violence Rules, 2006, Form I",
+   "url": "https://socialwelfare.tripura.gov.in/sites/default/files/Protection%20of%20Women%20from%20Domestic%20Violence%20Rules.pdf",
+   "checked": "2026-12-22",
+   "note": "The copy is a scan. Compare the wording with the Gazette before printing an official form."
+  },
+  "PWDVR-5": {
+   "title": "Protection of Women from Domestic Violence Rules, 2006, rule 5",
+   "url": "https://socialwelfare.tripura.gov.in/sites/default/files/Protection%20of%20Women%20from%20Domestic%20Violence%20Rules.pdf",
+   "checked": "2026-12-22"
+  },
+  "PWDVR-17": {
+   "title": "Protection of Women from Domestic Violence Rules, 2006, rule 17",
+   "url": "https://socialwelfare.tripura.gov.in/sites/default/files/Protection%20of%20Women%20from%20Domestic%20Violence%20Rules.pdf",
+   "checked": "2026-12-22"
+  },
+  "PWDVA-9": {
+   "title": "Protection of Women from Domestic Violence Act, 2005, section 9",
+   "url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "checked": "2026-12-22"
+  },
+  "PWDVA-10": {
+   "title": "Protection of Women from Domestic Violence Act, 2005, section 10",
+   "url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "checked": "2026-12-22"
+  },
+  "PWDVA-18": {
+   "title": "Protection of Women from Domestic Violence Act, 2005, section 18",
+   "url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "checked": "2026-12-22"
+  },
+  "PWDVA-19": {
+   "title": "Protection of Women from Domestic Violence Act, 2005, section 19",
+   "url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "checked": "2026-12-22"
+  },
+  "PWDVA-20": {
+   "title": "Protection of Women from Domestic Violence Act, 2005, section 20",
+   "url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "checked": "2026-12-22"
+  },
+  "PWDVA-21": {
+   "title": "Protection of Women from Domestic Violence Act, 2005, section 21",
+   "url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "checked": "2026-12-22"
+  },
+  "PWDVA-22": {
+   "title": "Protection of Women from Domestic Violence Act, 2005, section 22",
+   "url": "https://indiacode.gov.in/act/4311e86f-7d98-40b6-8a80-2195278207cb/sections",
+   "checked": "2026-12-22"
+  }
+ },
+ "feature": 15,
+ "title": {
+  "en": "Domestic Incident Report (Form I)",
+  "hi": "घरेलू घटना रिपोर्ट (फ़ॉर्म I)"
+ },
+ "intro": {
+  "source": "PWDVA-9",
+  "text": {
+   "en": "A Protection Officer or a registered service provider makes this report. This draft helps you get ready. Nothing here is filed until you give it to them.",
+   "hi": "यह रिपोर्ट संरक्षण अधिकारी या पंजीकृत सेवा प्रदाता बनाते हैं। यह मसौदा आपकी तैयारी के लिए है। जब तक आप उन्हें न दें, कुछ भी दाख़िल नहीं होता।"
+  }
+ },
+ "form": {
+  "source": "PWDVR-FORM-I",
+  "sections": [
+   {
+    "id": "complainant",
+    "number": 1,
+    "title": {
+     "en": "About you",
+     "hi": "आपके बारे में"
+    },
+    "fields": [
+     {
+      "id": "name",
+      "type": "text",
+      "label": {
+       "en": "Name",
+       "hi": "नाम"
+      },
+      "personal": true
+     },
+     {
+      "id": "age",
+      "type": "number",
+      "label": {
+       "en": "Age",
+       "hi": "उम्र"
+      }
+     },
+     {
+      "id": "shared_household_address",
+      "type": "textarea",
+      "label": {
+       "en": "Address of the shared home",
+       "hi": "साझे घर का पता"
+      },
+      "personal": true
+     },
+     {
+      "id": "present_address",
+      "type": "textarea",
+      "label": {
+       "en": "Where you are staying now",
+       "hi": "अभी आप जहाँ रह रही हैं"
+      },
+      "personal": true,
+      "hint": {
+       "en": "Leave this blank if it is not safe to share.",
+       "hi": "बताना सुरक्षित न हो तो ख़ाली छोड़ दें।"
+      }
+     },
+     {
+      "id": "phone",
+      "type": "tel",
+      "label": {
+       "en": "Phone number, if any",
+       "hi": "फ़ोन नंबर, अगर हो"
+      },
+      "personal": true
+     }
+    ]
+   },
+   {
+    "id": "respondents",
+    "number": 2,
+    "repeat": true,
+    "title": {
+     "en": "The person or people who hurt you",
+     "hi": "जिन्होंने आपको तकलीफ़ पहुँचाई"
+    },
+    "fields": [
+     {
+      "id": "name",
+      "type": "text",
+      "label": {
+       "en": "Name",
+       "hi": "नाम"
+      },
+      "personal": true
+     },
+     {
+      "id": "relationship",
+      "type": "text",
+      "label": {
+       "en": "Relationship to you",
+       "hi": "आपसे रिश्ता"
+      }
+     },
+     {
+      "id": "address",
+      "type": "textarea",
+      "label": {
+       "en": "Address",
+       "hi": "पता"
+      },
+      "personal": true
+     },
+     {
+      "id": "phone",
+      "type": "tel",
+      "label": {
+       "en": "Phone number, if any",
+       "hi": "फ़ोन नंबर, अगर हो"
+      },
+      "personal": true
+     }
+    ]
+   },
+   {
+    "id": "children",
+    "number": 3,
+    "repeat": true,
+    "title": {
+     "en": "Your children, if any",
+     "hi": "आपके बच्चे, अगर हों"
+    },
+    "fields": [
+     {
+      "id": "name",
+      "type": "text",
+      "label": {
+       "en": "Name",
+       "hi": "नाम"
+      },
+      "personal": true
+     },
+     {
+      "id": "age",
+      "type": "number",
+      "label": {
+       "en": "Age",
+       "hi": "उम्र"
+      }
+     },
+     {
+      "id": "sex",
+      "type": "text",
+      "label": {
+       "en": "Sex",
+       "hi": "लिंग"
+      }
+     },
+     {
+      "id": "living_with",
+      "type": "text",
+      "label": {
+       "en": "Who the child lives with now",
+       "hi": "बच्चा अभी किसके साथ रहता है"
+      }
+     }
+    ]
+   },
+   {
+    "id": "incidents",
+    "number": 4,
+    "repeat": true,
+    "title": {
+     "en": "What happened",
+     "hi": "क्या हुआ"
+    },
+    "fields": [
+     {
+      "id": "when_where",
+      "type": "text",
+      "label": {
+       "en": "Date, time and place",
+       "hi": "तारीख़, समय और जगह"
+      },
+      "hint": {
+       "en": "Approximate is fine.",
+       "hi": "अंदाज़ा भी चलेगा।"
+      }
+     },
+     {
+      "id": "person",
+      "type": "text",
+      "label": {
+       "en": "Who did it",
+       "hi": "किसने किया"
+      }
+     },
+     {
+      "id": "physical",
+      "type": "textarea",
+      "label": {
+       "en": "Physical violence: any hurt, and what kind",
+       "hi": "शारीरिक हिंसा: कोई भी चोट, और कैसी"
+      }
+     },
+     {
+      "id": "sexual",
+      "type": "checklist",
+      "label": {
+       "en": "Sexual violence",
+       "hi": "यौन हिंसा"
+      },
+      "options": [
+       {
+        "id": "forced_intercourse",
+        "label": {
+         "en": "Forced sexual intercourse",
+         "hi": "ज़बरदस्ती यौन संबंध"
+        }
+       },
+       {
+        "id": "forced_pornography",
+        "label": {
+         "en": "Forced to look at pornography or other obscene material",
+         "hi": "ज़बरदस्ती अश्लील सामग्री दिखाना"
+        }
+       },
+       {
+        "id": "used_for_others",
+        "label": {
+         "en": "Forcibly used to entertain others",
+         "hi": "दूसरों के मनोरंजन के लिए ज़बरदस्ती इस्तेमाल"
+        }
+       },
+       {
+        "id": "other_degrading",
+        "label": {
+         "en": "Any other act that degrades or humiliates",
+         "hi": "कोई और अपमानजनक काम"
+        }
+       }
+      ]
+     },
+     {
+      "id": "verbal_emotional",
+      "type": "checklist",
+      "label": {
+       "en": "Verbal and emotional abuse",
+       "hi": "बोलकर या मन को चोट पहुँचाना"
+      },
+      "options": [
+       {
+        "id": "character",
+        "label": {
+         "en": "Accusations about your character",
+         "hi": "चरित्र पर आरोप"
+        }
+       },
+       {
+        "id": "no_dowry",
+        "label": {
+         "en": "Insults for not bringing dowry",
+         "hi": "दहेज न लाने पर अपमान"
+        }
+       },
+       {
+        "id": "no_son",
+        "label": {
+         "en": "Insults for not having a son",
+         "hi": "बेटा न होने पर अपमान"
+        }
+       },
+       {
+        "id": "no_child",
+        "label": {
+         "en": "Insults for not having a child",
+         "hi": "बच्चा न होने पर अपमान"
+        }
+       },
+       {
+        "id": "demeaning",
+        "label": {
+         "en": "Demeaning or humiliating remarks",
+         "hi": "नीचा दिखाने वाली बातें"
+        }
+       },
+       {
+        "id": "ridicule",
+        "label": {
+         "en": "Ridicule",
+         "hi": "मज़ाक उड़ाना"
+        }
+       },
+       {
+        "id": "name_calling",
+        "label": {
+         "en": "Name calling",
+         "hi": "गाली-गलौज"
+        }
+       },
+       {
+        "id": "no_school",
+        "label": {
+         "en": "Stopped from going to school or college",
+         "hi": "पढ़ने जाने से रोकना"
+        }
+       },
+       {
+        "id": "no_job",
+        "label": {
+         "en": "Stopped from taking a job",
+         "hi": "नौकरी करने से रोकना"
+        }
+       },
+       {
+        "id": "no_leaving",
+        "label": {
+         "en": "Stopped from leaving the house",
+         "hi": "घर से निकलने से रोकना"
+        }
+       },
+       {
+        "id": "no_meeting",
+        "label": {
+         "en": "Stopped from meeting someone",
+         "hi": "किसी से मिलने से रोकना"
+        }
+       },
+       {
+        "id": "forced_marriage",
+        "label": {
+         "en": "Forced to marry against your will",
+         "hi": "मर्ज़ी के ख़िलाफ़ शादी के लिए मजबूर करना"
+        }
+       },
+       {
+        "id": "no_choice_marriage",
+        "label": {
+         "en": "Stopped from marrying a person you chose",
+         "hi": "पसंद के व्यक्ति से शादी करने से रोकना"
+        }
+       },
+       {
+        "id": "forced_choice",
+        "label": {
+         "en": "Forced to marry a person someone else chose",
+         "hi": "दूसरे की पसंद से शादी के लिए मजबूर करना"
+        }
+       },
+       {
+        "id": "other",
+        "label": {
+         "en": "Any other verbal or emotional abuse",
+         "hi": "कोई और मानसिक या मौखिक अत्याचार"
+        }
+       }
+      ]
+     },
+     {
+      "id": "economic",
+      "type": "checklist",
+      "label": {
+       "en": "Money-related violence",
+       "hi": "पैसों से जुड़ी हिंसा"
+      },
+      "options": [
+       {
+        "id": "no_maintenance",
+        "label": {
+         "en": "No money for you or your children",
+         "hi": "आपको या बच्चों को ख़र्च न देना"
+        }
+       },
+       {
+        "id": "no_essentials",
+        "label": {
+         "en": "No food, clothes or medicine",
+         "hi": "खाना, कपड़े या दवा न देना"
+        }
+       },
+       {
+        "id": "forced_out",
+        "label": {
+         "en": "Forced out of the house",
+         "hi": "घर से निकाल देना"
+        }
+       },
+       {
+        "id": "no_access",
+        "label": {
+         "en": "Stopped from using part of the house",
+         "hi": "घर के किसी हिस्से के इस्तेमाल से रोकना"
+        }
+       },
+       {
+        "id": "no_employment",
+        "label": {
+         "en": "Stopped from taking up work",
+         "hi": "काम शुरू करने से रोकना"
+        }
+       },
+       {
+        "id": "disturbed_work",
+        "label": {
+         "en": "Stopped or disturbed in your work",
+         "hi": "काम में रुकावट डालना"
+        }
+       },
+       {
+        "id": "no_rent",
+        "label": {
+         "en": "Rent not paid",
+         "hi": "किराया न देना"
+        }
+       },
+       {
+        "id": "household_items",
+        "label": {
+         "en": "Not allowed to use household things",
+         "hi": "घर का सामान इस्तेमाल न करने देना"
+        }
+       },
+       {
+        "id": "sold_valuables",
+        "label": {
+         "en": "Your things sold or pawned without consent",
+         "hi": "बिना पूछे आपका सामान बेचना या गिरवी रखना"
+        }
+       },
+       {
+        "id": "salary_taken",
+        "label": {
+         "en": "Your salary or wages taken by force",
+         "hi": "आपकी तनख़्वाह ज़बरदस्ती लेना"
+        }
+       },
+       {
+        "id": "stridhan",
+        "label": {
+         "en": "Your stridhan sold or given away",
+         "hi": "आपका स्त्रीधन बेचना या दे देना"
+        }
+       },
+       {
+        "id": "bills",
+        "label": {
+         "en": "Bills such as electricity not paid",
+         "hi": "बिजली जैसे बिल न भरना"
+        }
+       },
+       {
+        "id": "other",
+        "label": {
+         "en": "Any other money-related violence",
+         "hi": "पैसों से जुड़ी कोई और हिंसा"
+        }
+       }
+      ]
+     },
+     {
+      "id": "dowry",
+      "type": "textarea",
+      "label": {
+       "en": "Dowry demands, and anything else about dowry",
+       "hi": "दहेज की माँग और दहेज से जुड़ी कोई और बात"
+      }
+     },
+     {
+      "id": "other",
+      "type": "textarea",
+      "label": {
+       "en": "Anything else about violence against you or your children",
+       "hi": "आप या बच्चों पर हिंसा के बारे में कोई और बात"
+      }
+     }
+    ]
+   },
+   {
+    "id": "documents",
+    "number": 5,
+    "title": {
+     "en": "Papers you are attaching",
+     "hi": "जो काग़ज़ आप लगा रही हैं"
+    },
+    "fields": [
+     {
+      "id": "list",
+      "type": "checklist",
+      "label": {
+       "en": "Papers",
+       "hi": "काग़ज़"
+      },
+      "options": [
+       {
+        "id": "mlc",
+        "label": {
+         "en": "Medico-legal certificate",
+         "hi": "मेडिको-लीगल सर्टिफ़िकेट"
+        }
+       },
+       {
+        "id": "prescription",
+        "label": {
+         "en": "Doctor's certificate or prescription",
+         "hi": "डॉक्टर का सर्टिफ़िकेट या पर्चा"
+        }
+       },
+       {
+        "id": "stridhan_list",
+        "label": {
+         "en": "List of stridhan",
+         "hi": "स्त्रीधन की सूची"
+        }
+       },
+       {
+        "id": "other",
+        "label": {
+         "en": "Any other paper",
+         "hi": "कोई और काग़ज़"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "orders",
+    "number": 6,
+    "title": {
+     "en": "Orders you want",
+     "hi": "आप कौन से आदेश चाहती हैं"
+    },
+    "fields": [
+     {
+      "id": "wanted",
+      "type": "checklist",
+      "label": {
+       "en": "Orders",
+       "hi": "आदेश"
+      },
+      "options": [
+       {
+        "id": "protection",
+        "label": {
+         "en": "Protection order (section 18)",
+         "hi": "संरक्षण आदेश (धारा 18)"
+        },
+        "source": "PWDVA-18"
+       },
+       {
+        "id": "residence",
+        "label": {
+         "en": "Residence order (section 19)",
+         "hi": "निवास आदेश (धारा 19)"
+        },
+        "source": "PWDVA-19"
+       },
+       {
+        "id": "maintenance",
+        "label": {
+         "en": "Maintenance and money (section 20)",
+         "hi": "भरण-पोषण और पैसे (धारा 20)"
+        },
+        "source": "PWDVA-20"
+       },
+       {
+        "id": "custody",
+        "label": {
+         "en": "Custody of children (section 21)",
+         "hi": "बच्चों की अभिरक्षा (धारा 21)"
+        },
+        "source": "PWDVA-21"
+       },
+       {
+        "id": "compensation",
+        "label": {
+         "en": "Compensation (section 22)",
+         "hi": "मुआवज़ा (धारा 22)"
+        },
+        "source": "PWDVA-22"
+       },
+       {
+        "id": "other",
+        "label": {
+         "en": "Any other order",
+         "hi": "कोई और आदेश"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "assistance",
+    "number": 7,
+    "title": {
+     "en": "Help you need",
+     "hi": "आपको कौन सी मदद चाहिए"
+    },
+    "fields": [
+     {
+      "id": "needed",
+      "type": "checklist",
+      "label": {
+       "en": "Help",
+       "hi": "मदद"
+      },
+      "options": [
+       {
+        "id": "counsellor",
+        "label": {
+         "en": "Counsellor",
+         "hi": "काउंसलर"
+        }
+       },
+       {
+        "id": "police",
+        "label": {
+         "en": "Police help",
+         "hi": "पुलिस की मदद"
+        }
+       },
+       {
+        "id": "criminal",
+        "label": {
+         "en": "Help to start a criminal case",
+         "hi": "आपराधिक केस शुरू करने में मदद"
+        }
+       },
+       {
+        "id": "shelter",
+        "label": {
+         "en": "Shelter home",
+         "hi": "आश्रय गृह"
+        }
+       },
+       {
+        "id": "medical",
+        "label": {
+         "en": "Medical care",
+         "hi": "इलाज"
+        }
+       },
+       {
+        "id": "legal_aid",
+        "label": {
+         "en": "Legal aid",
+         "hi": "कानूनी मदद"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signature": {
+  "source": "PWDVR-FORM-I",
+  "text": {
+   "en": "Sign or put your thumb impression only on the final paper, in front of the officer.",
+   "hi": "दस्तख़त या अँगूठे का निशान सिर्फ़ आख़िरी काग़ज़ पर, अधिकारी के सामने लगाएँ।"
+  }
+ },
+ "who_fills_it": [
+  {
+   "source": "PWDVR-5",
+   "text": {
+    "en": "The Protection Officer prepares it, sends it to the Magistrate and gives copies to the police station and service providers for the area.",
+    "hi": "संरक्षण अधिकारी इसे बनाकर मजिस्ट्रेट को भेजते हैं और इलाके के थाने व सेवा प्रदाताओं को कॉपी देते हैं।"
+   }
+  },
+  {
+   "source": "PWDVA-10",
+   "text": {
+    "en": "A registered service provider can also record it if you want.",
+    "hi": "आप चाहें तो पंजीकृत सेवा प्रदाता भी इसे दर्ज कर सकते हैं।"
+   }
+  },
+  {
+   "source": "PWDVR-17",
+   "text": {
+    "en": "If no report exists yet, the person in charge of a medical facility fills it in and sends it to the Protection Officer.",
+    "hi": "रिपोर्ट अब तक न बनी हो तो अस्पताल के प्रभारी इसे भरकर संरक्षण अधिकारी को भेजते हैं।"
+   }
+  }
+ ],
+ "officer_must": [
+  {
+   "source": "PWDVR-FORM-I",
+   "text": {
+    "en": "Tell her she can also start a criminal case by lodging an FIR.",
+    "hi": "उसे बताएँ कि वह एफ़आईआर दर्ज कराके आपराधिक केस भी शुरू कर सकती है।"
+   }
+  },
+  {
+   "source": "PWDVR-FORM-I",
+   "text": {
+    "en": "If she does not want a criminal case now, record that in the daily diary.",
+    "hi": "वह अभी आपराधिक केस न चाहे तो यह रोज़नामचे में लिखें।"
+   }
+  },
+  {
+   "source": "PWDVR-FORM-I",
+   "text": {
+    "en": "If she has an injury or pain, arrange medical help and an examination at once.",
+    "hi": "चोट या दर्द हो तो तुरंत इलाज और जाँच का इंतज़ाम करें।"
+   }
+  }
+ ]
+}

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Literal
+import threading
+from typing import Any, Literal
 
 from openai import BadRequestError, OpenAI
 from pydantic import BaseModel, Field, ValidationError
@@ -23,6 +24,10 @@ class LlmItem(BaseModel):
 class LlmPlan(BaseModel):
     summary: str = Field(max_length=500)
     items: list[LlmItem] = Field(max_length=14)
+
+
+class PartialPlan(LlmPlan):
+    """Time ran out: the points the model had finished by then."""
 
 
 SYSTEM = """You explain Indian law to a woman who may be frightened. Use ONLY the sections given to you.
@@ -46,7 +51,7 @@ def redact(text: str) -> str:
 
 def ask(settings: Settings, query: str, sections: list[Section]) -> LlmPlan:
     client = OpenAI(
-        api_key=settings.api_key, base_url=settings.base_url, timeout=settings.timeout_s, max_retries=1
+        api_key=settings.api_key, base_url=settings.base_url, timeout=settings.answer_budget_s, max_retries=1
     )
     law = "\n\n".join(f'<section id="{s.id}" heading="{s.heading}">\n{s.text}\n</section>' for s in sections)
     story = redact(query).replace("<", "(").replace(">", ")")
@@ -54,22 +59,66 @@ def ask(settings: Settings, query: str, sections: list[Section]) -> LlmPlan:
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": f"{law}\n\n<story>\n{story}\n</story>"},
     ]
-    common = {
+    common: dict[str, Any] = {
         "model": settings.llm_model,
         "messages": messages,
         "temperature": 0.1,
         "max_tokens": 1800,
+        "stream": True,
         "extra_body": {"chat_template_kwargs": {"enable_thinking": False}},
     }
     schema = {
         "type": "json_schema",
         "json_schema": {"name": "rights_plan", "schema": LlmPlan.model_json_schema()},
     }
-    try:
-        res = client.chat.completions.create(**common, response_format=schema)  # type: ignore[call-overload]
-    except BadRequestError:  # endpoint without schema support: the prompt still asks for JSON
-        res = client.chat.completions.create(**common)  # type: ignore[call-overload]
-    return parse(res.choices[0].message.content or "")
+    parts: list[str] = []
+    errors: list[Exception] = []
+    stop = threading.Event()
+
+    def read() -> None:
+        try:
+            try:
+                stream: Any = client.chat.completions.create(**common, response_format=schema)  # type: ignore[call-overload]
+            except BadRequestError:  # endpoint without schema support: the prompt still asks for JSON
+                stream = client.chat.completions.create(**common)
+            with stream:
+                for chunk in stream:
+                    if stop.is_set():
+                        return
+                    if chunk.choices and chunk.choices[0].delta.content:
+                        parts.append(chunk.choices[0].delta.content)
+        except Exception as exc:
+            errors.append(exc)
+
+    # A thread, because the provider can also stall between two words, where a loop could not check the clock.
+    reader = threading.Thread(target=read, daemon=True)
+    reader.start()
+    reader.join(settings.answer_budget_s)
+    unfinished = reader.is_alive() or bool(errors)
+    stop.set()
+    if unfinished:
+        items = finished_items("".join(parts))
+        if not items:
+            raise errors[0] if errors else TimeoutError("the model wrote nothing in time")
+        return PartialPlan(summary="", items=items)
+    return parse("".join(parts))
+
+
+def finished_items(content: str) -> list[LlmItem]:
+    """The complete points in a reply that was cut off. A half-written one is left out."""
+    start = re.search(r'"items"\s*:\s*\[', content)
+    items: list[LlmItem] = []
+    at = start.end() if start else len(content)
+    while len(items) < 14 and (at := content.find("{", at)) >= 0:
+        try:
+            raw, at = json.JSONDecoder().raw_decode(content, at)
+        except json.JSONDecodeError:
+            break
+        try:
+            items.append(LlmItem.model_validate(raw))
+        except ValidationError:
+            continue
+    return items
 
 
 def parse(content: str) -> LlmPlan:

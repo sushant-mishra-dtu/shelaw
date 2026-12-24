@@ -21,6 +21,7 @@ class Settings:
     embed_model: str
     timeout_s: float
     qdrant_path: str
+    answer_budget_s: float = 8.0  # the longest a person waits for the model
 
     @property
     def live(self) -> bool:
@@ -36,4 +37,5 @@ def load_settings() -> Settings:
         embed_model=env("RAG_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b"),
         timeout_s=float(env("RAG_TIMEOUT_S", "20")),
         qdrant_path=env("RAG_QDRANT_PATH", ""),
+        answer_budget_s=float(env("RAG_ANSWER_BUDGET_S", "8")),
     )

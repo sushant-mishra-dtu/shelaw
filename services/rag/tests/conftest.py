@@ -23,4 +23,5 @@ def live_settings() -> Settings:
         embed_model="e",
         timeout_s=1,
         qdrant_path="",
+        answer_budget_s=1,
     )

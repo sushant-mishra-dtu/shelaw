@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -73,8 +74,13 @@ def test_cached_answers_are_fully_sourced(name: str, lang: str) -> None:
 
 @pytest.mark.parametrize("name", ["questions", "tuning", "holdout"])
 def test_evaluation_sets(name: str) -> None:
+    # A space, not "": Windows drops an empty variable, and the script would then read a real key from .env.
     run = subprocess.run(
-        [sys.executable, "eval/run_eval.py", "--set", name], cwd=ROOT, capture_output=True, text=True
+        [sys.executable, "eval/run_eval.py", "--set", name],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        env={**os.environ, "NVIDIA_API_KEY": " "},
     )
     assert run.returncode == 0, run.stdout
 

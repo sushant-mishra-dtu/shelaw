@@ -86,6 +86,9 @@ class Engine:
             kept.append((item.kind, item.text, item.section_id, item.quote))
         if not kept:
             return None
+        if isinstance(draft, llm.PartialPlan):  # cut off before it reached, say, the next steps
+            written = {kind for kind, *_ in kept}
+            kept += [note for note in note_items(sections, tags) if note[0] not in written]
         return build(kept, by_id, tags, urgency, missing, "live")
 
 
@@ -95,10 +98,8 @@ def refusal(tags: list[Tag], urgency: Urgency) -> RagResponse:
     )
 
 
-def from_notes(
-    sections: list[Section], tags: list[Tag], urgency: Urgency, missing: list[str]
-) -> RagResponse | None:
-    """No model needed: hand-written notes for the retrieved sections, or the section's own words where there is no note."""
+def note_items(sections: list[Section], tags: list[Tag]) -> list[tuple[str, str, str, str]]:
+    """Hand-written notes for the retrieved sections, or the section's own words where there is no note."""
     notes = load_notes()
     picked: list[tuple[str, str, str, str]] = []
     for s in sections:
@@ -110,6 +111,14 @@ def from_notes(
         else:
             first = s.text.split("\n")[0][:300]
             picked.append(("right", f"{s.heading}. Read the exact words of the section below.", s.id, first))
+    return picked
+
+
+def from_notes(
+    sections: list[Section], tags: list[Tag], urgency: Urgency, missing: list[str]
+) -> RagResponse | None:
+    """No model needed."""
+    picked = note_items(sections, tags)
     if not picked:
         return None
     return build(picked, {s.id: s for s in sections}, tags, urgency, missing, "retrieval_only")

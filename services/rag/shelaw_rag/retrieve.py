@@ -6,6 +6,7 @@ import hashlib
 import logging
 import re
 import threading
+import time
 from typing import Any
 
 from rank_bm25 import BM25Okapi
@@ -15,6 +16,9 @@ from .ingest import Chunk, Section, load_corpus, make_chunks
 from .schemas import Tag
 
 log = logging.getLogger("shelaw.rag")
+
+QUERY_TIMEOUT_S = 3.0  # a person is waiting, and BM25 already has an answer
+RETRY_AFTER_S = 300.0
 
 STOP = set(
     "a an and any are as at be been being by can could did do does for from had has have he her hers him his how i if in into is it "
@@ -236,7 +240,7 @@ class Dense:
         from qdrant_client import QdrantClient
 
         client = OpenAI(
-            api_key=settings.api_key, base_url=settings.base_url, timeout=settings.timeout_s, max_retries=1
+            api_key=settings.api_key, base_url=settings.base_url, timeout=settings.timeout_s, max_retries=0
         )
 
         def embed(texts: list[str], kind: str) -> list[list[float]]:
@@ -245,6 +249,7 @@ class Dense:
                 input=texts,
                 encoding_format="float",
                 extra_body={"input_type": kind, "truncate": "END"},
+                timeout=QUERY_TIMEOUT_S if kind == "query" else settings.timeout_s,
             )
             return [d.embedding for d in sorted(res.data, key=lambda d: d.index)]
 
@@ -270,22 +275,28 @@ class Dense:
             if settings.qdrant_path
             else QdrantClient(location=":memory:")
         )
-        store = QdrantVectorStore(client=qdrant, collection_name=name)
-        model = NemotronEmbedding(model_name=settings.embed_model, embed_batch_size=32)
-        ready = qdrant.collection_exists(name) and qdrant.count(name).count == len(chunks)
-        if ready:
-            index = VectorStoreIndex.from_vector_store(store, embed_model=model)
-        else:
-            if qdrant.collection_exists(name):
-                qdrant.delete_collection(name)
-                store = QdrantVectorStore(client=qdrant, collection_name=name)
-            nodes = [
-                TextNode(text=c.text, metadata={"chunk_id": c.id}, excluded_embed_metadata_keys=["chunk_id"])
-                for c in chunks
-            ]
-            index = VectorStoreIndex(
-                nodes, storage_context=StorageContext.from_defaults(vector_store=store), embed_model=model
-            )
+        try:
+            store = QdrantVectorStore(client=qdrant, collection_name=name)
+            model = NemotronEmbedding(model_name=settings.embed_model, embed_batch_size=32)
+            ready = qdrant.collection_exists(name) and qdrant.count(name).count == len(chunks)
+            if ready:
+                index = VectorStoreIndex.from_vector_store(store, embed_model=model)
+            else:
+                if qdrant.collection_exists(name):
+                    qdrant.delete_collection(name)
+                    store = QdrantVectorStore(client=qdrant, collection_name=name)
+                nodes = [
+                    TextNode(
+                        text=c.text, metadata={"chunk_id": c.id}, excluded_embed_metadata_keys=["chunk_id"]
+                    )
+                    for c in chunks
+                ]
+                index = VectorStoreIndex(
+                    nodes, storage_context=StorageContext.from_defaults(vector_store=store), embed_model=model
+                )
+        except Exception:
+            qdrant.close()  # the folder can be open only once, so a later try needs it free
+            raise
         self._retriever: Any = index.as_retriever(similarity_top_k=12)
 
     def search(self, query: str) -> list[tuple[str, float]]:
@@ -301,9 +312,35 @@ class Retriever:
         self._bm25 = BM25Okapi([tokenize(c.text) for c in self.chunks])
         self._dense: Dense | None = None
         self._dense_failed = False
+        self._retry_at = float("inf")
+        self._building = False
         self._lock = threading.Lock()
 
+    def ready_dense(self) -> Dense | None:
+        """The index if it can be used now. It never makes a person wait: building goes on in the background."""
+        if not self.settings.live:
+            return None
+        if self._dense_failed:
+            if time.monotonic() < self._retry_at:
+                return None
+            self._dense_failed = False
+        if self._dense is None and not self._building:
+            self._building = True
+            threading.Thread(target=self._build, daemon=True).start()
+        return self._dense
+
+    def _build(self) -> None:
+        try:
+            self.dense()
+        finally:
+            self._building = False
+
+    def _pause_dense(self) -> None:
+        self._retry_at = time.monotonic() + RETRY_AFTER_S
+        self._dense_failed = True
+
     def dense(self) -> Dense | None:
+        """The index, built first if needed. This can take as long as the provider does."""
         if not self.settings.live or self._dense_failed:
             return None
         with self._lock:
@@ -312,7 +349,7 @@ class Retriever:
                     self._dense = Dense(self.settings, self.chunks)
                 except Exception as exc:  # any provider or index problem falls back to BM25
                     log.warning("dense index unavailable, using BM25 only (%s)", type(exc).__name__)
-                    self._dense_failed = True
+                    self._pause_dense()
         return self._dense
 
     def bm25(self, query: str, top: int = 12) -> list[tuple[str, float]]:
@@ -331,11 +368,12 @@ class Retriever:
         lexical = self.bm25(query)
         floor = lexical[0][1] * 0.45 if lexical else 0.0
         lists: list[tuple[float, list[str]]] = [(1.0, [cid for cid, s in lexical if s >= floor])]
-        if dense := self.dense():
+        if dense := self.ready_dense():
             try:
                 lists.append((1.0, [cid for cid, _ in dense.search(query)]))
             except Exception as exc:
                 log.warning("dense search failed, using BM25 only (%s)", type(exc).__name__)
+                self._pause_dense()
         fused: dict[str, float] = {}
         for weight, ids in lists:
             seen: set[str] = set()

@@ -30,7 +30,7 @@ What to do with the reply:
 | `tags` | `domestic_violence`, `POSH`, `cyberstalking`, `dowry`, `sexual_harassment`, `stalking`, `voyeurism`, `image_abuse` |
 | `urgency` | `none`, `elevated`, `emergency`. It can be `emergency` on a refusal. Take the higher of this and `/analyze`'s |
 | `disclaimer` | Always show it |
-| `source` | `live` (model answer that passed the guard), `retrieval_only` (checked notes, no model), `cached` |
+| `source` | `live` (model answer that passed the guard. If its time ran out, checked notes fill the empty lists), `retrieval_only` (checked notes, no model), `cached` |
 | `localized` | Only on cached answers: the same plan in `hi` or `mr`. Otherwise translate `plan` with `/translate` |
 
 When translating, keep `citation_ids`, `quote` and section numbers unchanged.

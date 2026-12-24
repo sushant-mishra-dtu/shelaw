@@ -36,3 +36,15 @@ test("every check on the test page passes", async ({ page }) => {
   await page.getByRole("button", { name: "Erase and show the result" }).click();
   await expect(page.getByText(/^Pass\. Nothing is left/)).toBeVisible({ timeout: 15_000 });
 });
+
+test("the home page never shows behind a disguised icon", async ({ page }) => {
+  for (const [as, title] of [["calculator", "Calculator"], ["notes", "Notes"]] as const) {
+    await page.goto("/emergency");
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(`/?as=${as}`);
+    await expect(page).toHaveTitle(title);
+    await expect(page.getByRole("heading", { name: "SheLaw" })).toBeHidden();
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "SheLaw" })).toBeHidden();
+  }
+});

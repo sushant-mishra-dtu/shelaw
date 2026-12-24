@@ -23,7 +23,8 @@ Every line has a test that fails when it stops being true, or a named owner. "Ze
 | ✅ | Voice and legal services save nothing and send `Cache-Control: no-store` | `services/voice/tests`, `services/rag/tests` |
 | ✅ | Error replies and logs never repeat what she said | `services/voice/tests`, `services/rag/tests` |
 | ✅ | Uploads sit in a private temporary folder, in memory on Linux, and are removed at once | `services/voice/shelaw_voice/audio.py` |
-| ⬜ | The combined server and any proxy in front log no bodies, query strings or IP addresses | Owner: Member 6 |
+| ✅ | The combined server logs no bodies, query strings or IP addresses, and its errors never repeat what she said | `services/platform/tests` |
+| ⬜ | Any proxy in front of it logs none of these either | Owner: Member 6 |
 | ⬜ | Hosting is set to keep no request logs, and crash reports are off | Owner: Member 6 |
 
 ## Outside providers

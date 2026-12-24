@@ -3,7 +3,7 @@
   "name": "Calculator",
   "short_name": "Calculator",
   "description": "A simple calculator.",
-  "start_url": "/safety?as=calculator",
+  "start_url": "/?as=calculator",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

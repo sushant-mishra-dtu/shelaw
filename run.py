@@ -17,6 +17,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent
 WINDOWS = os.name == "nt"
 RAG, VOICE, WEB = REPO / "services" / "rag", REPO / "services" / "voice", REPO / "web"
+PLATFORM = REPO / "services" / "platform"
 
 
 def venv_python(windows: bool = WINDOWS) -> Path:
@@ -61,7 +62,8 @@ def setup() -> None:
         sys.exit("Please use Python 3.11: py -3.11 run.py setup" if WINDOWS else "Please use python3.11")
     if not venv_python().exists():
         step(sys.executable, "-m", "venv", REPO / ".venv")
-    python("-m", "pip", "install", "-q", "-e", f"{RAG}[dev]", "-e", f"{VOICE}[dev]")
+    packages = [arg for p in (RAG, VOICE, PLATFORM) for arg in ("-e", f"{p}[dev]")]
+    python("-m", "pip", "install", "-q", *packages)
     npm("ci")
 
 
@@ -76,10 +78,11 @@ def test_py() -> None:
     need_ffmpeg()
     python("-m", "pytest", "-q", cwd=RAG)
     python("-m", "pytest", "-q", cwd=VOICE)
+    python("-m", "pytest", "-q", cwd=PLATFORM)
 
 
 def test_scenarios() -> None:
-    """The five demo scenarios, with a stand-in for /triage"""
+    """The five demo scenarios, through /triage"""
     python("-m", "pytest", "-q", "tests")
 
 
@@ -114,14 +117,20 @@ def live_check(*args: str) -> None:
     python(REPO / "services" / "live_check.py", *args, cwd=Path.cwd())
 
 
+def dev_platform() -> None:
+    """The whole API on port 8000: /triage, voice and legal"""
+    need_ffmpeg()
+    python("-m", "shelaw_platform.main", cwd=PLATFORM)
+
+
 def dev_voice() -> None:
-    """Voice service on port 8001"""
+    """Voice service alone on port 8001"""
     need_ffmpeg()
     python("-m", "shelaw_voice.dev", cwd=VOICE)
 
 
 def dev_rag() -> None:
-    """Legal service on port 8002"""
+    """Legal service alone on port 8002"""
     python("-m", "shelaw_rag.dev", cwd=RAG)
 
 
@@ -146,6 +155,7 @@ TARGETS: dict[str, Callable[..., None]] = {
     "e2e": e2e,
     "eval": evaluate,
     "live-check": live_check,
+    "dev-platform": dev_platform,
     "dev-voice": dev_voice,
     "dev-rag": dev_rag,
     "dev-web": dev_web,

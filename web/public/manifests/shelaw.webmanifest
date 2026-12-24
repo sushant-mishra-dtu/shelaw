@@ -3,7 +3,7 @@
   "name": "SheLaw",
   "short_name": "SheLaw",
   "description": "Know your rights and find help.",
-  "start_url": "/safety?as=shelaw",
+  "start_url": "/?as=shelaw",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

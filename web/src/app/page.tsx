@@ -32,6 +32,7 @@ const guides = [
   { href: "/dir", title: "Domestic Incident Report", description: "Prepare what the Protection Officer will ask." },
   { href: "/evidence/checklist", title: "Evidence checklist", description: "What to keep, and how to keep it safely." },
   { href: "/evidence/vault", title: "Evidence vault", description: "Photos and files, encrypted on this phone." },
+  { href: "/dossier", title: "Dossier PDF", description: "Put your saved answers and evidence into one file." },
   { href: "/police", title: "Find a police station", description: "Official state finders and helplines." },
   { href: "/find-lawyer", title: "Find a lawyer (demo)", description: "Top 3 matches with reasons. The advocates are made up." },
 ];

@@ -16,7 +16,7 @@ A mobile-first, multilingual, voice-first legal rights PWA for women in India. B
 | `web/src/features/voice/` | Member 1 | Recorder, language picker, on-device clean-up |
 | `web/src/features/rights/` | Member 2 | Legal Rights Plan screen |
 | `web/src/app/page.tsx`, `portal/`, `channels/` | Member 6 | Home page, partner portal and channels preview (both with made-up data) |
-| `web/src/features/action-guides/`, `web/src/app/{zero-fir,dir,evidence,police}/` | Member 3 | Zero FIR guide, Domestic Incident Report, evidence checklist and vault, police finder |
+| `web/src/features/action-guides/`, `web/src/app/{zero-fir,dir,evidence,dossier,police}/` | Member 3 | Zero FIR guide, Domestic Incident Report, evidence checklist and vault, dossier PDF, police finder |
 | `web/src/features/lawyers/`, `web/src/app/(lawyers)/` | Member 4 | Find a lawyer, booking, reviews, lawyer portal and NGO dashboard (all with made-up advocates) |
 | `web/src/features/safety/`, `web/public/` | Member 5 | Emergency, stealth, lock, encryption, panic-clear, PWA |
 
@@ -65,7 +65,7 @@ Every `make` target below has the same name in `run.py`, so `make test` is `py -
 | `/`, `/portal`, `/channels` | Member 6: home, partner portal and WhatsApp and phone previews |
 | `/voice`, `/voice/test` | Member 1: speak or type, translation, analysis, read-aloud |
 | `/rights`, `/rights/test` | Member 2: rights plan with citations, refusals |
-| `/zero-fir`, `/dir`, `/evidence/checklist`, `/evidence/vault`, `/police` | Member 3: step by step guides, an encrypted report draft and vault, official police finders |
+| `/zero-fir`, `/dir`, `/evidence/checklist`, `/evidence/vault`, `/dossier`, `/police` | Member 3: step by step guides, an encrypted report draft and vault, a PDF made on the phone from them, official police finders |
 | `/find-lawyer`, `/match`, `/lawyers`, `/booking`, `/ratings` | Member 4: top 3 matches with reasons, profiles, demo booking and reviews |
 | `/portal/lawyer`, `/ngo`, `/lawyers/test` | Member 4: demo dashboards, and 15 checks against the running server |
 | `/emergency`, `/safety`, `/offline`, `/safety/test` | Member 5: help, lock, disguise, wipe, offline |
@@ -115,6 +115,7 @@ The first run downloads the models. If Python stops with `OMP: Error #15`, set `
 - `/triage` (Member 6): [services/platform/CONTRACT.md](services/platform/CONTRACT.md). It joins [voice](services/voice/CONTRACT.md) and [legal](services/rag/CONTRACT.md)
 - App shell (Member 6) and encryption helper (Member 3): [web/src/features/safety/CONTRACT.md](web/src/features/safety/CONTRACT.md)
 - Lawyer matching, its endpoints and a demo script (Member 4): [docs/LAWYER_MATCHING.md](docs/LAWYER_MATCHING.md)
+- Action guides, vault and dossier (Member 3): [web/src/features/action-guides/README.md](web/src/features/action-guides/README.md)
 - Guides and form content (Member 3): [content/member3/README.md](content/member3/README.md)
 - Privacy: [docs/ZERO_LOG_CHECKLIST.md](docs/ZERO_LOG_CHECKLIST.md)
 

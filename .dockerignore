@@ -1,0 +1,12 @@
+# Only the three services go into the image, and never a key.
+*
+!services
+**/.env
+**/.env.*
+**/.venv
+**/.qdrant
+**/__pycache__
+**/*.egg-info
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache

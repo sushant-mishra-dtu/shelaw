@@ -9,10 +9,12 @@ A mobile-first, multilingual, voice-first legal rights PWA for women in India. B
 | Path | Owner | What it is |
 |---|---|---|
 | `services/voice/` | Member 1 | Speech, translation, analysis and text-to-speech (`/asr`, `/translate`, `/analyze`, `/tts`) |
+| `services/platform/` | Member 6 | The one server for the app: `/triage`, plus the voice and legal services |
 | `services/rag/` | Member 2 | Verified legal corpus and cited rights plan (`/rag/query`) |
 | `content/member3/` | Member 2 writes, Member 3 uses | Zero-FIR guide, DIR form content, evidence checklist |
 | `web/src/features/voice/` | Member 1 | Recorder, language picker, on-device clean-up |
 | `web/src/features/rights/` | Member 2 | Legal Rights Plan screen |
+| `web/src/app/page.tsx`, `portal/`, `channels/` | Member 6 | Home page, partner portal and channels preview (both with made-up data) |
 | `web/src/features/safety/`, `web/public/` | Member 5 | Emergency, stealth, lock, encryption, panic-clear, PWA |
 
 Slices never import or call each other. Member 6's `/triage` is the only place that joins them.
@@ -33,24 +35,31 @@ winget install OpenJS.NodeJS.LTS
 winget install Gyan.FFmpeg
 # Close this window and open a new one, so the three are found. Then, in the shelaw folder:
 py -3.11 run.py setup        # virtualenv and web packages, no model downloads
-py -3.11 run.py dev-voice    # window 1, port 8001
-py -3.11 run.py dev-rag      # window 2, port 8002
-py -3.11 run.py dev-web      # window 3, port 3000
+Copy-Item web\.env.example web\.env.local
+py -3.11 run.py dev-platform # window 1, port 8000: /triage, voice and legal
+py -3.11 run.py dev-web      # window 2, port 3000
 ```
 
 **macOS and Linux**
 
 ```bash
 make setup
-make dev-voice    # terminal 1, port 8001
-make dev-rag      # terminal 2, port 8002
-make dev-web      # terminal 3, port 3000
+cp web/.env.example web/.env.local
+make dev-platform # terminal 1, port 8000: /triage, voice and legal
+make dev-web      # terminal 2, port 3000
 ```
+
+Already set up before `services/platform` was added? Run `setup` once more.
+
+**Docker** can run the server instead: `docker compose up --build`. It holds no speech or translation models, so speech falls back to the browser. For a deployed web app, set `PLATFORM_CORS` to its address.
+
+To work on one service alone, use `dev-voice` (port 8001) or `dev-rag` (port 8002), and leave out `web/.env.local`.
 
 Every `make` target below has the same name in `run.py`, so `make test` is `py -3.11 run.py test` on Windows. `py -3.11 run.py --help` lists them.
 
 | Page | What it shows |
 |---|---|
+| `/`, `/portal`, `/channels` | Member 6: home, partner portal and WhatsApp and phone previews |
 | `/voice`, `/voice/test` | Member 1: speak or type, translation, analysis, read-aloud |
 | `/rights`, `/rights/test` | Member 2: rights plan with citations, refusals |
 | `/emergency`, `/safety`, `/offline`, `/safety/test` | Member 5: help, lock, disguise, wipe, offline |
@@ -97,7 +106,7 @@ The first run downloads the models. If Python stops with `OMP: Error #15`, set `
 
 ## Contracts
 
-- `/triage` (Member 6): [services/voice/CONTRACT.md](services/voice/CONTRACT.md), [services/rag/CONTRACT.md](services/rag/CONTRACT.md), and `tests/test_scenarios.py`, which joins the calls the way `/triage` will
+- `/triage` (Member 6): [services/platform/CONTRACT.md](services/platform/CONTRACT.md). It joins [voice](services/voice/CONTRACT.md) and [legal](services/rag/CONTRACT.md)
 - App shell (Member 6) and encryption helper (Member 3): [web/src/features/safety/CONTRACT.md](web/src/features/safety/CONTRACT.md)
 - Guides and form content (Member 3): [content/member3/README.md](content/member3/README.md)
 - Privacy: [docs/ZERO_LOG_CHECKLIST.md](docs/ZERO_LOG_CHECKLIST.md)

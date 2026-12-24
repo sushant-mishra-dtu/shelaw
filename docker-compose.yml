@@ -1,8 +1,17 @@
-﻿services:
+# The API for the whole app on port 8000. Needs Docker Compose 2.24 or newer.
+services:
   platform:
     build:
       context: .
       dockerfile: services/platform/Dockerfile
     ports:
       - "8000:8000"
+    # Keys are read when it starts and are never copied into the image. Both files may be missing.
+    env_file:
+      - path: services/voice/.env
+        required: false
+      - path: services/rag/.env
+        required: false
+    environment:
+      RAG_QDRANT_PATH: "" # keep the search index in memory
     restart: unless-stopped

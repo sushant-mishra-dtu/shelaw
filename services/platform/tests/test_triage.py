@@ -77,7 +77,9 @@ def test_danger_in_hindi_typed_with_english_letters(client: TestClient) -> None:
     assert ask(client, "mera pati mujhe maar raha hai, bachao")["urgency"] == "emergency"
 
 
-@pytest.mark.parametrize("bad", [{}, {"text": "   "}, {"text": "a" * 4001}, {"text": "secret story", "language": "xx"}])
+@pytest.mark.parametrize(
+    "bad", [{}, {"text": "   "}, {"text": "a" * 4001}, {"text": "secret story", "language": "xx"}]
+)
 def test_errors_never_repeat_what_she_wrote(client: TestClient, bad: dict[str, Any]) -> None:
     reply = client.post("/triage", json=bad)
     assert reply.status_code == 422

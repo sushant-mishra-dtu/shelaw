@@ -1,6 +1,12 @@
 import os
 
-for key in ("NVIDIA_API_KEY", "HF_TOKEN", "BHASHINI_INFERENCE_API_KEY", "BHASHINI_SERVICE_IDS", "RAG_QDRANT_PATH"):
+for key in (
+    "NVIDIA_API_KEY",
+    "HF_TOKEN",
+    "BHASHINI_INFERENCE_API_KEY",
+    "BHASHINI_SERVICE_IDS",
+    "RAG_QDRANT_PATH",
+):
     os.environ[key] = ""  # tests never reach a real provider
 os.environ["VOICE_MT_LOCAL"] = "0"
 os.environ.pop("PLATFORM_CORS", None)

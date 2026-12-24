@@ -30,7 +30,9 @@ class TriageRequest(BaseModel):
     model_config = ConfigDict(extra="ignore", str_strip_whitespace=True)
 
     text: str = Field(min_length=1, max_length=MAX_TEXT)
-    language: str | None = Field(default=None, description="A code from /translate. Left out, it is detected.")
+    language: str | None = Field(
+        default=None, description="A code from /translate. Left out, it is detected."
+    )
 
     @field_validator("language")
     @classmethod
@@ -55,7 +57,9 @@ class TriageResponse(RagResponse):
     """The legal service's answer, with `urgency` raised to the higher of the two checks."""
 
     language: str
-    helplines: list[Helpline] = Field(description="Always present. Show them first when urgency is emergency.")
+    helplines: list[Helpline] = Field(
+        description="Always present. Show them first when urgency is emergency."
+    )
     analysis: AnalyzeResponse | None = Field(description="Null when that step failed.")
     translation_degraded: bool = Field(
         description="True when only the main points were understood, so her own words matter more than the plan."

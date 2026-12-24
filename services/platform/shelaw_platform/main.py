@@ -20,7 +20,9 @@ from .triage import router as triage_router
 def create_app() -> FastAPI:
     app = FastAPI(title="SheLaw Platform Orchestrator", version="1.0.0")
     # Only our own web app may read the replies. PLATFORM_CORS takes a comma separated list for a deployment.
-    origins = [o.strip() for o in os.environ.get("PLATFORM_CORS", "http://localhost:3000").split(",") if o.strip()]
+    origins = [
+        o.strip() for o in os.environ.get("PLATFORM_CORS", "http://localhost:3000").split(",") if o.strip()
+    ]
     app.add_middleware(
         CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["content-type"]
     )

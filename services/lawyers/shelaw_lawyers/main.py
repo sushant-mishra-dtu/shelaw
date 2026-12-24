@@ -1,24 +1,23 @@
 """
 SheLaw | Member 4 - Lawyer Matching API (Features 20-27)
-FastAPI + SQLite. Run with:  uvicorn app.main:app --reload --port 8000
+FastAPI + SQLite. The platform server puts it at /lawyer-matching: run.py dev-platform
 """
 
 from __future__ import annotations
 
 import json
-import os
 import secrets
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timezone
 from typing import Any
-from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.middleware.cors import CORSMiddleware
 
-from . import matching, taxonomy as tx
+from . import matching, story
+from . import taxonomy as tx
 from .db import ensure_seeded, get_conn, get_db_path
 from .intake import PREFERRED_MODE_LABEL, build_summary
+from .private import PrivateRoute
 from .schemas import (
     BookingCreate,
     ClassifyRequest,
@@ -59,15 +58,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-_origins = [o.strip() for o in os.environ.get("SHELAW_CORS_ORIGINS", "").split(",") if o.strip()]
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=_origins or ["http://localhost:3000", "http://127.0.0.1:3000"],
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# Which web addresses may read the replies is decided once, by the platform server (PLATFORM_CORS).
+app.router.route_class = PrivateRoute
 
 
 # ---------------------------------------------------------------------------
@@ -87,7 +79,7 @@ def _fail(status_code: int, message: str) -> None:
 
 
 def _new_id(prefix: str) -> str:
-    return f"{prefix}-{_now().strftime('%y%m%d')}-{secrets.token_hex(2).upper()}"
+    return f"{prefix}-{_now().strftime('%y%m%d')}-{secrets.token_hex(4).upper()}"
 
 
 def _lawyer_public(row: Any) -> dict[str, Any]:
@@ -102,8 +94,6 @@ def _lawyer_public(row: Any) -> dict[str, Any]:
     d["specialty_labels"] = [tx.specialty_label(s) for s in d.get("specialties", [])]
     d["fee_tier_label"] = tx.FEE_TIERS.get(d.get("fee_tier", ""), {}).get("label", d.get("fee_tier"))
     digits = str(d.get("whatsapp", "")).lstrip("+")
-    d["whatsapp_url"] = f"https://wa.me/{digits}"
-    d["call_url"] = f"tel:{d.get('phone', '')}"
     if len(digits) >= 12:
         d["phone_display"] = f"+{digits[:2]} {digits[2:7]} {digits[7:]}"
     else:
@@ -147,7 +137,6 @@ def _lawyer_mini(lawyer: dict[str, Any]) -> dict[str, Any]:
         "fee_tier_label": lawyer["fee_tier_label"], "accepts_pro_bono": lawyer["accepts_pro_bono"],
         "rating_avg": lawyer["rating_avg"], "rating_count": lawyer["rating_count"],
         "verified": lawyer["verified"], "whatsapp": lawyer["whatsapp"], "phone": lawyer["phone"],
-        "whatsapp_url": lawyer["whatsapp_url"], "call_url": lawyer["call_url"],
         "phone_display": lawyer["phone_display"],
     }
 
@@ -234,7 +223,7 @@ def health() -> dict[str, Any]:
         ratings = conn.execute("SELECT COUNT(*) AS c FROM ratings").fetchone()["c"]
     return {
         "status": "ok", "service": "shelaw-lawyer-matching", "version": API_VERSION,
-        "database": "sqlite", "db_path": str(get_db_path()),
+        "database": "sqlite", "db_path": str(get_db_path() or "memory"),
         "lawyers": lawyers, "ratings": ratings, "disclaimer": tx.DISCLAIMER,
     }
 
@@ -277,10 +266,9 @@ def get_taxonomy() -> dict[str, Any]:
 
 @app.post("/lawyers/classify", tags=["matching"])
 def classify_need(body: ClassifyRequest) -> dict[str, Any]:
+    told = story.read(body.query, body.issue_tags)
     try:
-        ctx = matching.build_context(
-            query=body.query, issue_tags=body.issue_tags, purpose=body.purpose
-        )
+        ctx = matching.build_context(query=told.text, issue_tags=told.issue_tags, purpose=body.purpose)
     except ValueError as exc:
         _fail(422, str(exc))
     notes = list(ctx.warnings)
@@ -315,10 +303,11 @@ def classify_need(body: ClassifyRequest) -> dict[str, Any]:
 @app.post("/lawyers/match", tags=["matching"])
 def match_lawyers(body: MatchRequest) -> dict[str, Any]:
     """Classify the need, apply filters and return the top matches with scores."""
+    told = story.read(body.query, body.issue_tags)
     try:
         ctx = matching.build_context(
-            query=body.query,
-            issue_tags=body.issue_tags,
+            query=told.text,
+            issue_tags=told.issue_tags,
             purpose=body.purpose,
             language=body.language,
             city=body.city,
@@ -330,7 +319,8 @@ def match_lawyers(body: MatchRequest) -> dict[str, Any]:
 
     with get_conn() as conn:
         lawyers = _load_lawyers(conn)
-    return matching.build_match_response(lawyers, ctx, limit=body.limit, auto_relax=body.auto_relax)
+    reply = matching.build_match_response(lawyers, ctx, limit=body.limit, auto_relax=body.auto_relax)
+    return {**reply, "urgency": told.urgency}
 
 
 # ---------------------------------------------------------------------------
@@ -498,15 +488,13 @@ def create_intake(lawyer_id: str, body: IntakeRequest) -> dict[str, Any]:
         if not city_name:
             _fail(422, f"Unsupported city '{body.city}'.")
 
+    told = story.read(query, body.issue_tags, note=message)
     try:
-        ctx = matching.build_context(
-            query=query, issue_tags=body.issue_tags, purpose=body.purpose
-        )
+        ctx = matching.build_context(query=told.text, issue_tags=told.issue_tags, purpose=body.purpose)
     except ValueError as exc:
         _fail(422, str(exc))
 
-    auto_urgency, cues = tx.urgency_from_text(f"{query} {message}")
-    urgency = body.urgency or auto_urgency
+    urgency, cues = body.urgency or told.urgency, told.urgency_cues
 
     with get_conn() as conn:
         lawyer = _require_lawyer(conn, lawyer_id)
@@ -526,23 +514,20 @@ def create_intake(lawyer_id: str, body: IntakeRequest) -> dict[str, Any]:
             language_code=lang_code, city=city_name,
             urgency=urgency, urgency_cues=cues, now=now,
         )
-        digits = str(lawyer["whatsapp"]).lstrip("+")
-        whatsapp_url = f"https://wa.me/{digits}?text={quote(summary, safe='')}"
-        call_url = f"tel:{lawyer['phone']}"
         timestamp = _iso(now)
         conn.execute(
             """
             INSERT INTO leads (
                 id, lawyer_id, client_name, contact, query, purpose, issue_tags, language,
                 city, urgency, preferred_mode, preferred_time, message, summary_text,
-                whatsapp_url, call_url, status, source, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 'lawyer_matching', ?, ?)
+                status, source, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 'lawyer_matching', ?, ?)
             """,
             (
                 lead_id, lawyer_id, data["client_name"], data["contact"], query,
                 ctx.purpose["purpose"], json.dumps(ctx.issue_tags), lang_code, city_name,
                 urgency, body.preferred_mode, data["preferred_time"], message, summary,
-                whatsapp_url, call_url, timestamp, timestamp,
+                timestamp, timestamp,
             ),
         )
         lead = _fetch_lead(conn, lead_id)
@@ -554,13 +539,13 @@ def create_intake(lawyer_id: str, body: IntakeRequest) -> dict[str, Any]:
         "urgency": urgency,
         "urgency_cues": cues,
         "contact_links": {
-            "whatsapp": whatsapp_url,
-            "call": call_url,
+            # No wa.me or tel: link. The advocates are made up, so a real link would carry her story to a stranger.
+            "simulated": True,
             "summary_preview": summary,
         },
         "message": (
-            f"Intake summary {lead_id} is ready. Share it with {lawyer['name']} on WhatsApp, "
-            "or call directly - the lead is now in their portal inbox."
+            f"Intake summary {lead_id} is ready and in the demo portal inbox of {lawyer['name']}. "
+            "This is a demo with made-up advocates, so no WhatsApp message or call goes out."
         ),
         "disclaimer": tx.DISCLAIMER,
     }

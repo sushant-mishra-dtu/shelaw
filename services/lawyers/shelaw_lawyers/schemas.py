@@ -48,7 +48,7 @@ class IntakeRequest(BaseModel):
     preferred_mode: PreferredMode = "phone"
     preferred_time: str = Field("", max_length=80)
     message: str = Field("", max_length=1000)
-    consent: bool = Field(True, description="Client consents to share this summary with the chosen advocate")
+    consent: bool = Field(False, description="Client consents to share this summary with the chosen advocate")
 
 
 class LeadUpdateRequest(BaseModel):

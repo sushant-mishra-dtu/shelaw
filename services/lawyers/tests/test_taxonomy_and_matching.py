@@ -6,17 +6,17 @@ import copy
 
 import pytest
 
-from app import taxonomy as tx
-from app.db import ensure_seeded, get_conn
-from app.main import _load_lawyers
-from app.matching import (
+from shelaw_lawyers import taxonomy as tx
+from shelaw_lawyers.db import ensure_seeded, get_conn
+from shelaw_lawyers.main import _load_lawyers
+from shelaw_lawyers.matching import (
     RelaxState,
     build_context,
     build_match_response,
     passes_filters,
     score_lawyer,
 )
-from app.seed import ROSTER, build_seed_rows
+from shelaw_lawyers.seed import ROSTER, build_seed_rows
 
 
 @pytest.fixture(scope="module")
@@ -209,7 +209,7 @@ def test_seed_roster_is_realistic_and_covers_taxonomy():
 
     phones = [lw["whatsapp"] for lw in lawyers]
     assert len(phones) == len(set(phones))
-    assert all(p.startswith("+9190001") for p in phones)
+    assert all(p.startswith("+910") for p in phones)  # no Indian number starts with a zero
 
 
 def test_seeded_lawyers_have_consistent_aggregates(lawyers):

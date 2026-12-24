@@ -3,19 +3,18 @@
 All names, firms, phone numbers, Bar Council numbers and reviews are demo data.
 No real advocate or client is represented.
 
-Run:  python -m app.seed --reset     (from the backend/ folder)
+No Indian phone number starts with a zero, so the numbers here cannot reach anyone.
 """
 
 from __future__ import annotations
 
 import json
 import random
-import sys
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from . import taxonomy as tx
-from .db import get_conn, get_db_path, init_db
+from .db import get_conn
 
 STATE_COUNCIL: dict[str, str] = {
     "Delhi": "Bar Council of Delhi",
@@ -365,9 +364,9 @@ def build_seed_rows(now: datetime | None = None) -> tuple[list[dict[str, Any]], 
         courts = CITY_COURTS[p["city"]]
         fee = p["consultation_fee"]
         tier = _fee_tier(fee)
-        digits = f"9190001{idx + 1:05d}"
+        digits = f"9100000{idx + 1:05d}"
         local = p["name"].replace("Adv. ", "").lower().replace(" ", ".")
-        p["phone"] = f"+91 90001 {idx + 1:05d}"
+        p["phone"] = f"+91 00000 {idx + 1:05d}"
         phone_link = f"+{digits}"
 
         if idx % 4 == 0:
@@ -415,7 +414,7 @@ def build_seed_rows(now: datetime | None = None) -> tuple[list[dict[str, Any]], 
             "response_time_hours": p["response_time_hours"],
             "whatsapp": phone_link,
             "phone": phone_link,
-            "email": f"{local}@shelaw-demo.in",
+            "email": f"{local}@shelaw-demo.example",
             "bar_council_state": STATE_COUNCIL[state],
             "bar_reg_no": f"{STATE_CODE[state]}/{now.year - p['years_experience']}/{1000 + (idx * 137) % 9000:04d} (demo)",
             "verified": True,
@@ -500,18 +499,3 @@ def seed_database(force: bool = False) -> dict[str, int]:
             """
         )
         return {"lawyers": len(lawyer_rows), "ratings": len(rating_rows)}
-
-
-def main() -> None:
-    if "--reset" in sys.argv:
-        init_db(reset=True)
-        stats = seed_database(force=True)
-    else:
-        init_db(reset=False)
-        stats = seed_database(force=False)
-    print(f"Seeded SheLaw database at {get_db_path()}")
-    print(json.dumps(stats))
-
-
-if __name__ == "__main__":
-    main()

@@ -17,7 +17,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent
 WINDOWS = os.name == "nt"
 RAG, VOICE, WEB = REPO / "services" / "rag", REPO / "services" / "voice", REPO / "web"
-PLATFORM = REPO / "services" / "platform"
+LAWYERS, PLATFORM = REPO / "services" / "lawyers", REPO / "services" / "platform"
 
 
 def venv_python(windows: bool = WINDOWS) -> Path:
@@ -62,7 +62,7 @@ def setup() -> None:
         sys.exit("Please use Python 3.11: py -3.11 run.py setup" if WINDOWS else "Please use python3.11")
     if not venv_python().exists():
         step(sys.executable, "-m", "venv", REPO / ".venv")
-    packages = [arg for p in (RAG, VOICE, PLATFORM) for arg in ("-e", f"{p}[dev]")]
+    packages = [arg for p in (RAG, VOICE, LAWYERS, PLATFORM) for arg in ("-e", f"{p}[dev]")]
     python("-m", "pip", "install", "-q", *packages)
     npm("ci")
 
@@ -78,6 +78,7 @@ def test_py() -> None:
     need_ffmpeg()
     python("-m", "pytest", "-q", cwd=RAG)
     python("-m", "pytest", "-q", cwd=VOICE)
+    python("-m", "pytest", "-q", cwd=LAWYERS)
     python("-m", "pytest", "-q", cwd=PLATFORM)
 
 
@@ -118,7 +119,7 @@ def live_check(*args: str) -> None:
 
 
 def dev_platform() -> None:
-    """The whole API on port 8000: /triage, voice and legal"""
+    """The whole API on port 8000: /triage, voice, legal and lawyers"""
     need_ffmpeg()
     python("-m", "shelaw_platform.main", cwd=PLATFORM)
 

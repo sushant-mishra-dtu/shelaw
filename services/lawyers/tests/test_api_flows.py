@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from urllib.parse import quote
-
 import pytest
 
 SLOT_DATE = "2030-01-15"
@@ -147,9 +145,8 @@ def test_lawyer_profile(client):
     assert lawyer["name"] == "Adv. Meera Krishnan"
     assert lawyer["city"] == "Bengaluru"
     assert lawyer["verified"] is True
-    assert lawyer["whatsapp_url"].startswith("https://wa.me/9190001")
-    assert lawyer["call_url"].startswith("tel:+9190001")
-    assert lawyer["phone_display"].startswith("+91 90001")
+    assert lawyer["phone_display"].startswith("+91 00000")
+    assert "wa.me" not in res.text and "tel:" not in res.text
     summary = data["rating_summary"]
     assert summary["count"] == lawyer["rating_count"] >= 6
     assert sum(summary["distribution"].values()) == summary["count"]
@@ -209,11 +206,9 @@ def test_intake_summary_and_lead_inbox(clean_client):
     assert "I am scared" in summary
     assert "Please call before visiting my home." in summary
 
-    assert lead["whatsapp_url"].startswith("https://wa.me/919000100002?text=")
-    assert quote(summary, safe="") in lead["whatsapp_url"]
-    assert lead["call_url"] == "tel:+919000100002"
-    assert data["contact_links"]["whatsapp"] == lead["whatsapp_url"]
-    assert data["contact_links"]["call"] == lead["call_url"]
+    # The advocates are made up, so nothing in the reply may open WhatsApp or the dialler.
+    assert "wa.me" not in res.text and "tel:" not in res.text
+    assert data["contact_links"] == {"simulated": True, "summary_preview": summary}
     assert data["lawyer"]["id"] == "ananya-sharma"
 
     # Lead is visible in the chosen advocate's portal inbox and public intake lookup.
@@ -243,16 +238,16 @@ def test_intake_requires_consent_and_valid_filters(clean_client):
     base = {"query": "I need advice about divorce", "consent": False}
     res = client.post("/lawyers/meera-krishnan/intake", json=base)
     assert res.status_code == 400
-    bad_city = client.post("/lawyers/meera-krishnan/intake", json={"query": "divorce", "city": "Atlantis"})
+    bad_city = client.post("/lawyers/meera-krishnan/intake", json={"query": "divorce", "city": "Atlantis", "consent": True})
     assert bad_city.status_code == 422
-    missing = client.post("/lawyers/nobody/intake", json={"query": "divorce"})
+    missing = client.post("/lawyers/nobody/intake", json={"query": "divorce", "consent": True})
     assert missing.status_code == 404
 
 
 def test_intake_long_story_is_trimmed_in_summary(clean_client):
     client = clean_client
     long_query = "My husband beats me. " + ("Detailed incident description. " * 40)
-    res = client.post("/lawyers/ananya-sharma/intake", json={"query": long_query, "city": "Delhi"})
+    res = client.post("/lawyers/ananya-sharma/intake", json={"query": long_query, "city": "Delhi", "consent": True})
     assert res.status_code == 200
     lead = res.json()["lead"]
     assert lead["query"] == long_query.strip()
@@ -426,6 +421,7 @@ def test_lead_links_to_booking(clean_client):
     client = clean_client
     lead = client.post("/lawyers/kavya-reddy/intake", json={
         "query": "My manager harassed me at work and I want to file an ICC complaint", "city": "Hyderabad", "language": "te",
+        "consent": True,
     }).json()["lead"]
     assert lead["status"] == "new"
 
@@ -630,6 +626,7 @@ def test_admin_overview_reflects_activity_and_verification_toggle(clean_client):
     # Create a lead, a paid + completed booking, and a rating.
     lead = client.post("/lawyers/kavya-reddy/intake", json={
         "query": "Sexual harassment at work, want to file ICC complaint", "language": "te", "city": "Hyderabad",
+        "consent": True,
     }).json()["lead"]
     booking = _create_booking(client, lawyer_id="kavya-reddy", lead_id=lead["id"]).json()["booking"]
     _pay(client, booking["id"])
@@ -673,7 +670,7 @@ def test_admin_overview_reflects_activity_and_verification_toggle(clean_client):
 
 def test_demo_reset_restores_seed_state(clean_client):
     client = clean_client
-    client.post("/lawyers/meera-krishnan/intake", json={"query": "I need advice"})
+    client.post("/lawyers/meera-krishnan/intake", json={"query": "I need advice", "consent": True})
     booking = _create_booking(client).json()["booking"]
     _pay(client, booking["id"])
     client.post("/ratings", json={"lawyer_id": "kavya-reddy", "rating": 1, "review": "Reset me"})

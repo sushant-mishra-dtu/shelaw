@@ -3,24 +3,19 @@
 from __future__ import annotations
 
 import os
-import sys
 import tempfile
 from pathlib import Path
 
 import pytest
-
-BACKEND_DIR = Path(__file__).resolve().parent.parent
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
 
 TMP_DB = Path(tempfile.gettempdir()) / "shelaw_member4_test.db"
 os.environ["SHELAW_DB_PATH"] = str(TMP_DB)
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app.db import ensure_seeded, init_db  # noqa: E402
-from app.main import app  # noqa: E402
-from app.seed import seed_database  # noqa: E402
+from shelaw_lawyers.db import ensure_seeded, init_db  # noqa: E402
+from shelaw_lawyers.main import app  # noqa: E402
+from shelaw_lawyers.seed import seed_database  # noqa: E402
 
 
 @pytest.fixture(scope="session")

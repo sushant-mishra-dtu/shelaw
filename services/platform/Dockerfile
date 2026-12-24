@@ -6,8 +6,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -r
 WORKDIR /app
 COPY services/voice services/voice
 COPY services/rag services/rag
+COPY services/lawyers services/lawyers
 COPY services/platform services/platform
-RUN pip install --no-cache-dir -e services/voice -e services/rag -e services/platform
+RUN pip install --no-cache-dir -e services/voice -e services/rag -e services/lawyers -e services/platform
 
 RUN useradd --create-home app
 USER app

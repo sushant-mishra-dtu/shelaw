@@ -6,7 +6,7 @@ PY := $(VENV)/bin/python
 
 setup: ## Python 3.11 virtualenv plus web packages (no model downloads)
 	python3.11 -m venv $(VENV)
-	$(PY) -m pip install -q -e "services/rag[dev]" -e "services/voice[dev]" -e "services/platform[dev]"
+	$(PY) -m pip install -q -e "services/rag[dev]" -e "services/voice[dev]" -e "services/lawyers[dev]" -e "services/platform[dev]"
 	cd web && npm ci
 
 setup-live: ## Adds the heavy speech and translation models' libraries
@@ -17,6 +17,7 @@ test: test-py test-scenarios test-web
 test-py:
 	cd services/rag && ../../$(PY) -m pytest -q
 	cd services/voice && ../../$(PY) -m pytest -q
+	cd services/lawyers && ../../$(PY) -m pytest -q
 	cd services/platform && ../../$(PY) -m pytest -q
 
 test-scenarios: ## The five demo scenarios, through /triage
@@ -34,7 +35,7 @@ eval: ## 20-question set. Uses the live model when NVIDIA_API_KEY is set in serv
 live-check: ## Runs every live provider that has a key and writes live-check-results.json
 	$(PY) services/live_check.py
 
-dev-platform: ## The whole API on port 8000: /triage, voice and legal
+dev-platform: ## The whole API on port 8000: /triage, voice, legal and lawyers
 	cd services/platform && ../../$(PY) -m shelaw_platform.main
 
 dev-voice:

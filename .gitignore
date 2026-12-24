@@ -42,8 +42,8 @@ live-check-results*.json
 .idea/
 .DS_Store
 
-# Local SQLite demo database (recreated and seeded on startup)
-backend/data/*.db
-backend/data/*.db-journal
-backend/data/*.db-wal
-backend/data/*.db-shm
+# a lawyer matching database, only when SHELAW_DB_PATH asks for one
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

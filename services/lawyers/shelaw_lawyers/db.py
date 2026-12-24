@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
 
-BACKEND_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = BACKEND_DIR / "data" / "shelaw.db"
+# The default database lives in memory: names, contacts and stories are gone when the server stops.
+_memory: sqlite3.Connection | None = None
+_memory_lock = threading.RLock()
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS lawyers (
@@ -72,8 +74,6 @@ CREATE TABLE IF NOT EXISTS leads (
     preferred_time TEXT NOT NULL DEFAULT '',
     message TEXT NOT NULL DEFAULT '',
     summary_text TEXT NOT NULL,
-    whatsapp_url TEXT NOT NULL,
-    call_url TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'new',
     source TEXT NOT NULL DEFAULT 'lawyer_matching',
     created_at TEXT NOT NULL,
@@ -117,34 +117,59 @@ CREATE INDEX IF NOT EXISTS idx_payments_booking ON payments(booking_id);
 """
 
 
-def get_db_path() -> Path:
+def get_db_path() -> Path | None:
+    """A file, only when SHELAW_DB_PATH names one. None means memory."""
     override = os.environ.get("SHELAW_DB_PATH")
-    if override:
-        return Path(override)
-    return DEFAULT_DB_PATH
+    return Path(override) if override else None
+
+
+def _connect(target: str) -> sqlite3.Connection:
+    conn = sqlite3.connect(target, timeout=15, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+    return conn
 
 
 @contextmanager
-def get_conn() -> Iterator[sqlite3.Connection]:
-    path = get_db_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(path), timeout=15)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
+def _transaction(conn: sqlite3.Connection) -> Iterator[sqlite3.Connection]:
     try:
         yield conn
         conn.commit()
     except Exception:
         conn.rollback()
         raise
+
+
+@contextmanager
+def get_conn() -> Iterator[sqlite3.Connection]:
+    global _memory
+    path = get_db_path()
+    if path is None:
+        # A memory database exists only as long as its connection, so there is one, used by one request at a time.
+        with _memory_lock:
+            if _memory is None:
+                _memory = _connect(":memory:")
+            with _transaction(_memory) as conn:
+                yield conn
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = _connect(str(path))
+    try:
+        with _transaction(conn):
+            yield conn
     finally:
         conn.close()
 
 
 def init_db(reset: bool = False) -> None:
+    global _memory
     path = get_db_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if reset and path.exists():
+    if reset and path is None:
+        with _memory_lock:
+            if _memory is not None:
+                _memory.close()
+                _memory = None
+    elif reset and path is not None and path.exists():
         path.unlink()
     with get_conn() as conn:
         conn.executescript(SCHEMA)

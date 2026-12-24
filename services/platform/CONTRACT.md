@@ -1,6 +1,6 @@
 # Platform contract (Member 6)
 
-One FastAPI server on port 8000. It holds `/triage`, `/health`, and every endpoint of the voice and legal services, so the web app needs one address.
+One FastAPI server on port 8000. It holds `/triage`, `/health`, every endpoint of the voice and legal services, and lawyer matching under `/lawyer-matching`, so the web app needs one address.
 
 ## `POST /triage`
 

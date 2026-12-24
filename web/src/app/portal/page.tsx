@@ -7,6 +7,11 @@ const stats = [
   { label: "Avg. Match Score", value: "94%" },
 ];
 
+const dashboards = [
+  { href: "/portal/lawyer", title: "Lawyer portal", text: "Lead inbox, bookings and profile of any made-up advocate." },
+  { href: "/ngo", title: "NGO dashboard", text: "Live totals from the lawyer matching demo." },
+];
+
 const sampleLeads = [
   { id: "SL-104", issue: "Domestic Violence (PWDVA)", lang: "Hindi", urgency: "High", status: "Matched" },
   { id: "SL-103", issue: "Workplace Harassment (POSH)", lang: "Marathi", urgency: "Medium", status: "In Review" },
@@ -31,6 +36,15 @@ export default function PortalPage() {
             ← Back to Home
           </Link>
         </header>
+
+        <nav aria-label="Working demo dashboards" className="grid gap-4 sm:grid-cols-2">
+          {dashboards.map((d) => (
+            <Link key={d.href} href={d.href} className="rounded-xl border border-slate-300 bg-white p-5 shadow-sm hover:bg-slate-100">
+              <span className="block font-semibold">{d.title} →</span>
+              <span className="block text-sm text-slate-600">{d.text}</span>
+            </Link>
+          ))}
+        </nav>
 
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s) => (

@@ -1,10 +1,12 @@
 import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV !== "production";
-const apis = [process.env.NEXT_PUBLIC_VOICE_API_URL, process.env.NEXT_PUBLIC_RAG_API_URL]
-  .filter((u): u is string => Boolean(u))
-  .map((u) => new URL(u).origin);
-if (apis.length === 0) apis.push("http://localhost:8001", "http://localhost:8002");
+// Without web/.env.local these are the addresses the pages use by themselves.
+const apis = [
+  process.env.NEXT_PUBLIC_VOICE_API_URL ?? "http://localhost:8001",
+  process.env.NEXT_PUBLIC_RAG_API_URL ?? "http://localhost:8002",
+  process.env.NEXT_PUBLIC_LAWYERS_API_URL ?? "http://localhost:8000",
+].map((u) => new URL(u).origin);
 
 const csp = [
   "default-src 'self'",

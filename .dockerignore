@@ -1,4 +1,4 @@
-# Only the three services go into the image, and never a key.
+# Only the services go into the image, and never a key.
 *
 !services
 **/.env

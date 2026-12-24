@@ -10,6 +10,7 @@ for key in (
     os.environ[key] = ""  # tests never reach a real provider
 os.environ["VOICE_MT_LOCAL"] = "0"
 os.environ.pop("PLATFORM_CORS", None)
+os.environ.pop("SHELAW_DB_PATH", None)
 
 import pytest
 from fastapi.testclient import TestClient

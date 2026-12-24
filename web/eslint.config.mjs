@@ -18,8 +18,9 @@ const config = [
   { ignores: [".next/**", "node_modules/**", "next-env.d.ts", "public/sw.js"] },
   ...nextVitals,
   ...nextTs,
-  { files: ["src/features/voice/**", "src/app/voice/**"], rules: forbid("rights", "safety") },
-  { files: ["src/features/rights/**", "src/app/rights/**"], rules: forbid("voice", "safety") },
-  { files: ["src/features/safety/**", "src/app/safety/**", "src/app/emergency/**", "src/app/offline/**"], rules: forbid("voice", "rights") },
+  { files: ["src/features/voice/**", "src/app/voice/**"], rules: forbid("rights", "safety", "lawyers") },
+  { files: ["src/features/rights/**", "src/app/rights/**"], rules: forbid("voice", "safety", "lawyers") },
+  { files: ["src/features/safety/**", "src/app/safety/**", "src/app/emergency/**", "src/app/offline/**"], rules: forbid("voice", "rights", "lawyers") },
+  { files: ["src/features/lawyers/**", "src/app/(lawyers)/**"], rules: { ...forbid("voice", "rights"), "react-hooks/set-state-in-effect": "off" } },
 ];
 export default config;

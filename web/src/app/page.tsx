@@ -27,10 +27,20 @@ const primaryActions = [
   },
 ];
 
+const guides = [
+  { href: "/zero-fir", title: "Zero FIR", description: "File at any police station, step by step." },
+  { href: "/dir", title: "Domestic Incident Report", description: "Prepare what the Protection Officer will ask." },
+  { href: "/evidence/checklist", title: "Evidence checklist", description: "What to keep, and how to keep it safely." },
+  { href: "/evidence/vault", title: "Evidence vault", description: "Photos and files, encrypted on this phone." },
+  { href: "/police", title: "Find a police station", description: "Official state finders and helplines." },
+  { href: "/find-lawyer", title: "Find a lawyer (demo)", description: "Top 3 matches with reasons. The advocates are made up." },
+];
+
 const testBenches = [
   { href: "/voice/test", label: "Voice Test Bench" },
   { href: "/rights/test", label: "Rights RAG Test Bench" },
   { href: "/safety/test", label: "Safety Test Bench" },
+  { href: "/lawyers/test", label: "Lawyer Matching Test Bench" },
   { href: "/portal", label: "Partner Portal (Mock)" },
   { href: "/channels", label: "WhatsApp & IVR Preview" },
 ];
@@ -62,6 +72,20 @@ export default function HomePage() {
               </span>
             </Link>
           ))}
+        </section>
+
+        <section aria-label="What to do next" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">What to do next</h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {guides.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="block min-h-12 rounded-xl border border-slate-300 p-3 transition hover:bg-slate-100">
+                  <span className="block font-semibold">{item.title}</span>
+                  <span className="block text-sm text-slate-600">{item.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

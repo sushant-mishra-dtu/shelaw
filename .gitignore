@@ -41,3 +41,9 @@ live-check-results*.json
 .vscode/
 .idea/
 .DS_Store
+
+# Local SQLite demo database (recreated and seeded on startup)
+backend/data/*.db
+backend/data/*.db-journal
+backend/data/*.db-wal
+backend/data/*.db-shm

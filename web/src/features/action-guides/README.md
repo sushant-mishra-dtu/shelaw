@@ -9,7 +9,7 @@ This slice provides read-only bilingual guidance, a local-first encrypted eviden
 - `/police` — links to official State/UT police portals, NCRB and Delhi Police locators, with jurisdiction guidance and no station directory
 - `/dossier` — selects saved DIR answers and vault evidence and prepares an image-only PDF dossier in this browser only
 
-The routes are reachable by direct URL only. Navigation is owned by Member 6.
+The home page links to all of them.
 
 ## Lock behaviour
 

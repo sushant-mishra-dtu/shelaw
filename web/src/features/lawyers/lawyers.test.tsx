@@ -128,7 +128,7 @@ describe("one app", () => {
       return all;
     };
     expect(links(<HomePage />)).toEqual(
-      expect.arrayContaining(["/zero-fir", "/dir", "/evidence/checklist", "/evidence/vault", "/police", "/find-lawyer", "/lawyers/test"]),
+      expect.arrayContaining(["/zero-fir", "/dir", "/evidence/checklist", "/evidence/vault", "/dossier", "/police", "/find-lawyer", "/lawyers/test"]),
     );
     expect(links(<RightsPage />)).toEqual(expect.arrayContaining(["/zero-fir", "/match"]));
     expect(links(<PortalPage />)).toEqual(expect.arrayContaining(["/portal/lawyer", "/ngo"]));

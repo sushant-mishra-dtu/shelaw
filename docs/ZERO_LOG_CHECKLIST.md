@@ -15,6 +15,7 @@ Every line has a test that fails when it stops being true, or a named owner. "Ze
 | ✅ | One button erases settings, databases, caches and the service worker | `safety.test.tsx`: "erase everything" |
 | ✅ | Location is compared on the phone and never sent to us | `safety.test.tsx`: "uses her location only on the phone" |
 | ✅ | The evidence vault and the report draft store only encrypted data and close in `onPanic` | `vault.test.ts`, `EvidenceVaultScreen.test.tsx`, `draft.test.ts`, `DirDraftScreen.test.tsx` |
+| ✅ | The dossier PDF is made on the phone from what she ticks, with no network calls. The page warns that the downloaded file is not protected | `DossierScreen.test.tsx`, `generate.test.ts` |
 | ✅ | The lawyer pages keep her story in the tab's memory only, and the wipe clears it | `lawyers.test.tsx` |
 | ✅ | No made-up advocate has a link that could carry her story to a real person | `lawyers.test.tsx`, `services/lawyers/tests` |
 

@@ -10,7 +10,7 @@ const FILES = "files";
 const SETTINGS = "sw-settings";
 
 // Pages that hold no personal data. Members 3, 4 and 6 can add theirs when that is true of them too.
-const SHELL = ["/emergency", "/offline", "/safety", "/voice", "/rights","/"];
+const SHELL = ["/emergency", "/offline", "/safety", "/voice", "/rights", "/"];
 const EXTRAS = [
   "/guides/index.json",
   "/guides/home.json",

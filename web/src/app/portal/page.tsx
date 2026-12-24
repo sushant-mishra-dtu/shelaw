@@ -10,7 +10,7 @@ const stats = [
 const sampleLeads = [
   { id: "SL-104", issue: "Domestic Violence (PWDVA)", lang: "Hindi", urgency: "High", status: "Matched" },
   { id: "SL-103", issue: "Workplace Harassment (POSH)", lang: "Marathi", urgency: "Medium", status: "In Review" },
-  { id: "SL-102", issue: "Cyberstalking (IT Act 66E)", lang: "English", urgency: "High", status: "Emergency Sent" },
+  { id: "SL-102", issue: "Cyberstalking (BNS 78)", lang: "English", urgency: "High", status: "Emergency Sent" },
 ];
 
 export default function PortalPage() {

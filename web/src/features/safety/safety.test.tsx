@@ -275,7 +275,8 @@ describe("32 disguise", () => {
   });
 
   it("starts covered when installed as a calculator, with a way in before any passcode exists", async () => {
-    history.replaceState(null, "", "/safety?as=calculator");
+    path = "/"; // where the installed icon opens
+    history.replaceState(null, "", "/?as=calculator");
     act(() => {
       coverUp();
       refreshSafety();
@@ -295,6 +296,12 @@ describe("32 disguise", () => {
       return document.getElementById("cover") !== null;
     };
     expect(run()).toBe(false);
+    // The home page says SheLaw in large letters, so a disguised icon must never flash it, even on its first start.
+    for (const disguise of ["calculator", "notes"]) {
+      history.replaceState(null, "", `/?as=${disguise}`);
+      expect(run()).toBe(true);
+    }
+    history.replaceState(null, "", "/");
     localStorage.setItem("app.settings", JSON.stringify({ disguise: "notes" }));
     expect(run()).toBe(true);
     localStorage.clear();
@@ -450,5 +457,6 @@ describe("38 installable app", () => {
     expect(manifest.icons.some((i) => i.sizes === "512x512" && i.purpose === "maskable")).toBe(true);
     for (const i of manifest.icons) expect(existsSync(`public${i.src}`)).toBe(true);
     if (name !== "shelaw") expect(text).not.toMatch(/shelaw/i);
+    expect(manifest.start_url).toBe(`/?as=${name}`);
   });
 });

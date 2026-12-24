@@ -9,7 +9,7 @@ const whatsappPreview = [
   { sender: "User", text: "1" },
   {
     sender: "SheLaw Bot",
-    text: "Every workplace with 10+ employees must have an Internal Committee (IC). You can file a written complaint within 3 months.",
+    text: "Every workplace with 10+ employees must have an Internal Committee (IC). You can file a written complaint within 3 months of the last incident.",
   },
 ];
 

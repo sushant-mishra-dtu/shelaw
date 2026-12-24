@@ -66,7 +66,7 @@ export default function HomePage() {
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
-            Demo & Test Benches
+            Demo &amp; Test Benches
           </h2>
           <div className="flex flex-wrap gap-2">
             {testBenches.map((bench) => (

@@ -63,6 +63,10 @@ describe("offline worker", () => {
     expect(await (await w.get("/guides/home.json"))!.text()).toContain("home.json");
     expect((await w.get("/_next/static/chunks/a.js"))!.ok).toBe(true);
   });
+  it("opens the home page with no connection, also from a disguised icon", async () => {
+    online = false;
+    expect(await (await w.get("/?as=calculator", { mode: "navigate" }))!.text()).toBe('page / <script src="/_next/static/chunks/a.js"></script>');
+  });
   it("shows the offline page for anything it does not have", async () => {
     online = false;
     expect(await (await w.get("/dossier", { mode: "navigate" }))!.text()).toContain("page /offline");

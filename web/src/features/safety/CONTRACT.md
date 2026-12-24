@@ -4,7 +4,7 @@
 
 - Keep one `<SafetyRoot>` around everything in the root layout. It brings the lock, the disguise, quick exit, wipe and offline support. `web/src/app/layout.tsx` shows it.
 - `SafetyRoot` manages the manifest link, icons and tab title itself, because they change with the disguise. Please do not set `manifest` or `icons` in the layout's metadata.
-- Installed apps open at `/safety`, because `/` does not exist yet. Once your home page is there, change `start_url` in the three files under `web/public/manifests/` to `/?as=...` and add `/` to `SHELL` in `web/public/sw.js`.
+- Installed apps open at `/`, through `start_url` in the three files under `web/public/manifests/`. Keep the `?as=...` part: on its first start, it is what tells a disguised app to cover the home page.
 - `SHELL` in `web/public/sw.js` lists the pages that open offline. Add a page only if its HTML holds nothing personal. Raise `VERSION` when you change the list.
 - `/emergency` and `/offline` open even when the app is locked. Any other page is covered by the lock screen.
 - Show `/emergency`, or `<CallButtons />` from `@/features/safety/civic/Emergency`, whenever `urgency` is `emergency`.
